@@ -1,0 +1,210 @@
+import React, { useState, useEffect } from 'react';
+import { Scale, Menu, X, Phone } from 'lucide-react';
+import { BRAND_INFO } from '../data';
+
+interface HeaderProps {
+  currentRoute?: string;
+}
+
+export default function Header({ currentRoute: propRoute }: HeaderProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [localRoute, setLocalRoute] = useState(window.location.hash || '#/');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    const handleHashChange = () => {
+      setLocalRoute(window.location.hash || '#/');
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
+
+  const currentRoute = propRoute || localRoute;
+
+  const navItems = [
+    { id: 'hero', label: 'Home', hash: '#/' },
+    { id: 'about', label: 'About', hash: '#/about' },
+    { id: 'services', label: 'Services', hash: '#/services' },
+    { id: 'blogs', label: 'Updates', hash: '#/updates' },
+    { id: 'contact', label: 'Contact', hash: '#/contact' },
+  ];
+
+  const isItemActive = (itemId: string) => {
+    const cleanRoute = currentRoute.replace('#/', '');
+    if (itemId === 'hero' && (cleanRoute === '' || cleanRoute === '/')) return true;
+    if (itemId === 'about' && cleanRoute === 'about') return true;
+    if (itemId === 'services' && (cleanRoute === 'services' || cleanRoute.startsWith('services/'))) return true;
+    if (itemId === 'blogs' && (cleanRoute === 'updates' || cleanRoute === 'blogs' || cleanRoute.startsWith('updates/') || cleanRoute.startsWith('blog/'))) return true;
+    if (itemId === 'contact' && cleanRoute === 'contact') return true;
+    return false;
+  };
+
+  const handleNavClick = (hash: string) => {
+    window.location.hash = hash;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setIsOpen(false);
+  };
+
+  return (
+    <header
+      id="app-header"
+      className="fixed top-0 left-0 w-full z-45 flex flex-col"
+    >
+      {/* Upper Announcement Information bar */}
+      <div 
+        className={`bg-slate-900 text-white text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-center border-b border-white/5 flex items-center justify-center gap-2 transition-all duration-350 ease-in-out overflow-hidden relative z-50 ${
+          isScrolled 
+            ? 'max-h-0 py-0 opacity-0 border-b-0' 
+            : 'max-h-12 py-2 px-3 sm:py-2.5 sm:px-4 opacity-100'
+        }`}
+      >
+        <Scale className="w-3.5 h-3.5 text-[#b5945b] animate-spin-slow flex-shrink-0" />
+        <span className="truncate">Lex Claws Legal Portal • 24/7 Virtual Consultation Active & Responsive</span>
+      </div>
+
+      {/* Main Sticky Navbar portion */}
+      <div
+        className={`w-full transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#FCFAF6]/90 backdrop-blur-md border-b border-[#b5945b]/10 py-2.5 shadow-sm'
+            : 'bg-[#FCFAF6] border-b border-transparent py-4 sm:py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            {/* Logo Brand */}
+            <div
+              id="header-brand"
+              className="flex items-center gap-2 cursor-pointer group flex-shrink-0"
+              onClick={() => handleNavClick('#/')}
+            >
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#b5945b]/30 flex items-center justify-center bg-[#F5F1E6] transition-transform duration-300 group-hover:rotate-12">
+                <Scale className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#826639]" />
+              </div>
+              <div className="leading-tight">
+                <span className="font-serif font-bold text-lg sm:text-xl tracking-wider text-slate-900 block leading-tight">
+                  LEX CLAWS
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.18em] text-[#826639] font-sans font-medium block">
+                  {BRAND_INFO.tagline}
+                </span>
+              </div>
+            </div>
+
+            {/* Desktop Navigation - Responsive font size and gap spacing */}
+            <nav id="desktop-nav" className="hidden lg:flex items-center gap-6 xl:gap-8">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.hash)}
+                  className={`text-xs xl:text-sm font-semibold tracking-wider uppercase transition-colors relative py-1 cursor-pointer ${
+                    isItemActive(item.id)
+                      ? 'text-[#826639]'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                  {isItemActive(item.id) && (
+                    <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#826639] rounded" />
+                  )}
+                </button>
+              ))}
+            </nav>
+
+            {/* Extra CTAs - Adapts to avoid overcrowding on 1024px screens */}
+            <div id="header-cta" className="hidden lg:flex items-center gap-3 xl:gap-4 flex-shrink-0">
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="hidden xl:flex items-center gap-1.5 text-xs text-slate-700 hover:text-[#826639] font-medium transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#826639]" />
+                <span>Call Team</span>
+              </a>
+              <button
+                onClick={() => handleNavClick('#/contact')}
+                className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-[10px] xl:text-xs font-bold uppercase tracking-wider py-2 px-3 xl:py-2.5 xl:px-5 rounded transition-all duration-300 shadow-sm hover:shadow-[#b5945b]/10 hover:shadow-md text-white"
+              >
+                Book Consultancy
+              </button>
+            </div>
+
+            {/* Mobile Menu Toggler */}
+            <div className="lg:hidden flex items-center">
+              <button
+                id="mobile-menu-toggle"
+                onClick={() => setIsOpen(!isOpen)}
+                className="text-slate-800 hover:text-[#826639] p-2 focus:outline-none"
+                aria-label="Toggle menu"
+              >
+                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Overlay */}
+      {isOpen && (
+        <div
+          id="mobile-nav-overlay"
+          className={`fixed inset-x-0 bottom-0 bg-[#FCFAF6] z-30 lg:hidden overflow-y-auto animate-fade-in py-6 px-4 flex flex-col justify-between transition-all duration-300 ${
+            isScrolled ? 'top-[52px]' : 'top-[88px] sm:top-[100px]'
+          }`}
+        >
+          <div className="space-y-3">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.hash)}
+                className={`w-full text-left font-serif text-lg py-3 px-4 rounded-md transition-all flex items-center justify-between ${
+                  isItemActive(item.id)
+                    ? 'bg-[#F5F1E6]/40 text-[#826639] font-semibold border-l-2 border-[#b5945b]'
+                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span className="text-[11px] font-mono opacity-40">
+                  {isItemActive(item.id) ? 'active' : ''}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="border-t border-[#b5945b]/10 pt-6 pb-12 space-y-4">
+            <div className="text-center text-xs text-slate-500 font-sans tracking-wide">
+              {BRAND_INFO.tagline} • {BRAND_INFO.location}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href={`tel:${BRAND_INFO.phone}`}
+                className="flex items-center justify-center gap-2 border border-slate-350 hover:border-[#b5945b] text-slate-800 text-xs font-semibold py-3 px-4 rounded text-center transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#826639]" />
+                Call Advocate
+              </a>
+              <button
+                onClick={() => handleNavClick('#/contact')}
+                className="bg-slate-900 hover:bg-[#826639] text-white text-xs font-semibold py-3 px-4 rounded text-center transition-colors"
+              >
+                Consult Online
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

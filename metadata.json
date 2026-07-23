@@ -1,0 +1,6 @@
+{
+  "name": "Lex Claws",
+  "description": "All in one legal solution providing accessible, clean, and professional legal assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
