@@ -102,7 +102,7 @@ export default function ServicesSection({ showAllByDefault = false }: ServicesSe
           <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
             Our Professional Specialities
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg mx-auto font-light">
+          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light">
             Comprehensive corporate advocacy, statutory registrations, tax representation, and court trial services structured for complete legal security.
           </p>
           <div className="w-12 h-1 bg-[#b5945b] mx-auto rounded-full" />
@@ -158,14 +158,16 @@ export default function ServicesSection({ showAllByDefault = false }: ServicesSe
                     {/* Service title & tagline */}
                     <div className="space-y-2">
                       <h3 className="font-serif font-bold text-xl text-slate-900 group-hover:text-[#826639] transition-colors leading-tight">
-                        {service.title}
+                        <a href={`#/services/${service.id}`} onClick={(e) => e.stopPropagation()}>
+                          {service.title}
+                        </a>
                       </h3>
                       
-                      <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#826639] leading-none">
+                      <p className="text-[11px] font-mono uppercase tracking-wider text-[#826639] leading-relaxed">
                         {service.tagline}
                       </p>
 
-                      <p className="text-xs sm:text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide line-clamp-3">
+                      <p className="text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide line-clamp-3">
                         {service.description}
                       </p>
                     </div>

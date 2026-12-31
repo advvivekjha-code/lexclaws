@@ -27,10 +27,10 @@ export default function PolicyPages() {
 
   if (!policyType) {
     return (
-      <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <ShieldAlert className="w-14 h-14 text-amber-600 mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Policy Document Not Found</h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
           The requested document could not be retrieved from our archives.
         </p>
         <button
@@ -73,7 +73,7 @@ export default function PolicyPages() {
   const IconComponent = doc.icon;
 
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in">
         
         {/* Policy Document Card */}

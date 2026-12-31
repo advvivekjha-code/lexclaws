@@ -130,7 +130,7 @@ export default function Hero({ onScrollToSection }: HeroProps) {
             className="lg:col-span-5 relative"
           >
             <div className="relative mx-auto max-w-[420px] lg:max-w-none bg-white p-6 sm:p-8 rounded-2xl border border-[#b5945b]/15 shadow-xl gold-border-glow">
-              <div className="absolute top-0 right-0 -tr-y-1/2 translate-x-1/4 bg-[#826639] text-white font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded">
+              <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 bg-[#826639] text-white font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded">
                 EST. {BRAND_INFO.founded}
               </div>
 

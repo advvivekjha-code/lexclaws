@@ -5,7 +5,8 @@ import vivekJhaPhoto from '../../assets/team/vivek-jha.jpg';
 import parvatiJhaPhoto from '../../assets/team/parvati-jha.jpg';
 import priyaRanjanRoyPhoto from '../../assets/team/priya-ranjan-roy.jpg';
 
-const team = [
+// Without an image, the person's initials are shown.
+const team: { name: string; role: string; bio: string; image?: string }[] = [
   {
     name: 'Vivek Jha',
     role: 'Founder',
@@ -27,14 +28,13 @@ const team = [
   {
     name: 'Chandan Kr. Chaudhary',
     role: 'Executive Director',
-    image: 'https://www.lexclaws.com/assets/img/person/person.png',
     bio: 'Managing corporate compliance calendars, student/legal affairs, and firm operations with stellar precision.'
   }
 ];
 
 export default function AboutPage() {
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* Page Title */}
@@ -45,7 +45,7 @@ export default function AboutPage() {
           <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 font-bold tracking-tight">
             About Lex Claws
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
+          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
             A premium judicial consultancy platform registered and operating out of New Delhi, committed to transparent advocacy.
           </p>
           <div className="w-16 h-1 bg-[#b5945b] mx-auto rounded-full" />
@@ -57,10 +57,10 @@ export default function AboutPage() {
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 text-center w-full">
               Security, Confidentiality & Results
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans font-light text-center">
+            <p className="text-sm text-slate-600 leading-relaxed font-sans font-light text-center">
               At LexClaws, we believe that legal help should be empowering, not overwhelming. We are dedicated to providing reliable, affordable, and expert legal services that are tailored to your unique needs — whether you're an individual, a startup, or an established business.
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans font-light text-center">
+            <p className="text-sm text-slate-600 leading-relaxed font-sans font-light text-center">
               Backed by a team of seasoned legal professionals, we bring clarity to complex legal matters and help you navigate challenges with confidence and ease. From civil disputes to corporate compliance, family matters to criminal defense, our expertise covers a wide spectrum of legal domains — all under one roof.
             </p>
             
@@ -84,6 +84,7 @@ export default function AboutPage() {
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/PjoWWAl6uYQ"
                 title="Lex Claws Legal Introduction Video"
+                loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               ></iframe>
@@ -104,7 +105,7 @@ export default function AboutPage() {
             <h3 className="font-serif font-bold text-xl text-slate-900">
               Our Mission
             </h3>
-            <p className="text-xs sm:text-sm text-slate-650 font-sans font-light leading-relaxed">
+            <p className="text-sm text-slate-650 font-sans font-light leading-relaxed">
               At LexClaws, our mission is to bridge the gap between people and the legal system by providing clear, accessible, and trustworthy legal solutions. We translate complex penal statutes into plain actionable advice to secure your legal rights.
             </p>
           </div>
@@ -116,7 +117,7 @@ export default function AboutPage() {
             <h3 className="font-serif font-bold text-xl text-slate-900">
               Our Vision
             </h3>
-            <p className="text-xs sm:text-sm text-slate-650 font-sans font-light leading-relaxed">
+            <p className="text-sm text-slate-650 font-sans font-light leading-relaxed">
               At LexClaws, our vision is to build a future where legal support is accessible, affordable, and understandable for everyone — regardless of their background or location, enabling transparent corporate operations and fair public trials.
             </p>
           </div>
@@ -127,7 +128,7 @@ export default function AboutPage() {
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-[11px] font-mono uppercase tracking-widest text-[#826639] font-bold">THE LEADERSHIP DESK</span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Meet Our Distinguished Leaders</h2>
-            <p className="text-xs sm:text-sm text-slate-500 font-sans font-light">Our visionary leaders drive innovation, inspire teams, and lead with integrity, experience, and strategic excellence.</p>
+            <p className="text-sm text-slate-500 font-sans font-light">Our visionary leaders drive innovation, inspire teams, and lead with integrity, experience, and strategic excellence.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -139,15 +140,18 @@ export default function AboutPage() {
                 <div className="flex flex-col items-center space-y-4">
                   {/* Rounded Leader Image */}
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#b5945b]/20 p-1 bg-[#F5F1E6] transition-transform duration-300 group-hover:scale-105">
-                    <img 
-                      src={leader.image} 
-                      alt={leader.name} 
-                      onError={(e) => {
-                        // Fallback generic user icon if image fails to resolve
-                        e.currentTarget.src = 'https://www.lexclaws.com/assets/img/person/person.png';
-                      }}
-                      className="w-full h-full object-cover rounded-full"
-                    />
+                    {leader.image ? (
+                      <img
+                        src={leader.image}
+                        alt={leader.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover rounded-full"
+                      />
+                    ) : (
+                      <div aria-hidden="true" className="w-full h-full rounded-full flex items-center justify-center font-serif font-bold text-2xl text-[#826639]">
+                        {leader.name.split(' ').map((part) => part[0]).filter((_, i, all) => i === 0 || i === all.length - 1).join('')}
+                      </div>
+                    )}
                   </div>
                   
                   <div className="space-y-1">

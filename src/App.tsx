@@ -1,17 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
+import { useSeo } from './hooks/useSeo';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingAssistant from './components/FloatingAssistant';
-
-// Standalone Page Components
-import AboutPage from './components/pages/AboutPage';
-import ContactPage from './components/pages/ContactPage';
-import ServicesShowcasePage from './components/pages/ServicesShowcasePage';
-import ServiceDetailPage from './components/pages/ServiceDetailPage';
-import BlogIndexPage from './components/pages/BlogIndexPage';
-import BlogDetailPage from './components/pages/BlogDetailPage';
-import PolicyPages from './components/pages/PolicyPages';
-import IPC1860Page from './components/pages/IPC1860Page';
 
 // Landing Page Section Blocks
 import Hero from './components/Hero';
@@ -22,6 +14,46 @@ import WhyChooseUs from './components/WhyChooseUs';
 import ClientsSection from './components/ClientsSection';
 import Testimonials from './components/Testimonials';
 import ContactSection from './components/ContactSection';
+
+// Standalone Page Components, loaded only when visited
+const AboutPage = lazy(() => import('./components/pages/AboutPage'));
+const ContactPage = lazy(() => import('./components/pages/ContactPage'));
+const ServicesShowcasePage = lazy(() => import('./components/pages/ServicesShowcasePage'));
+const ServiceDetailPage = lazy(() => import('./components/pages/ServiceDetailPage'));
+const BlogIndexPage = lazy(() => import('./components/pages/BlogIndexPage'));
+const BlogDetailPage = lazy(() => import('./components/pages/BlogDetailPage'));
+const PolicyPages = lazy(() => import('./components/pages/PolicyPages'));
+const IPC1860Page = lazy(() => import('./components/pages/IPC1860Page'));
+
+const PAGE_SEO: Record<string, { title: string; description: string }> = {
+  '#/': { title: 'Lex Claws | All in one legal solution', description: 'Legal help from Lex Claws, Delhi: litigation, trademark, company registration, GST, tax and cyber matters.' },
+  '#/about': { title: 'About Us | Lex Claws', description: 'Meet the Lex Claws team and learn about our mission and vision.' },
+  '#/services': { title: 'Legal Services | Lex Claws', description: 'Trademark, copyright, patent, company registration, GST, tax and other legal services from Lex Claws.' },
+  '#/contact': { title: 'Contact Us | Lex Claws', description: 'Call, WhatsApp or email Lex Claws, near Tis Hazari Courts, Delhi.' },
+  '#/privacy': { title: 'Privacy Policy | Lex Claws', description: 'How Lex Claws collects, uses and protects your data.' },
+  '#/terms': { title: 'Terms of Service | Lex Claws', description: 'Terms for using the Lex Claws website.' },
+  '#/refund': { title: 'Cancellation & Refund Policy | Lex Claws', description: 'Cancellation and refund terms for Lex Claws services.' },
+  '#/bareacts/ipc1860': { title: 'Indian Penal Code, 1860 | Lex Claws', description: 'Key sections of the Indian Penal Code, 1860, with punishment and bail information.' },
+};
+
+// Service and article pages set their own title from their content.
+function PageSeo({ title, description }: { title: string; description: string }) {
+  useSeo({ title, description });
+  return null;
+}
+
+function NotFound() {
+  return (
+    <div className="pt-36 pb-24 min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <PageSeo title="Page Not Found | Lex Claws" description="This page does not exist." />
+      <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Page Not Found</h1>
+      <p className="text-sm text-slate-500 mt-2 mb-6">This page does not exist or has moved.</p>
+      <a href="#/" className="bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-lg transition-colors">
+        Return to Home
+      </a>
+    </div>
+  );
+}
 
 export default function App() {
   const [currentHash, setCurrentHash] = useState(window.location.hash || '#/');
@@ -97,22 +129,13 @@ export default function App() {
       return <IPC1860Page />;
     }
 
-    // Default Fallback to Landing Page
-    return (
-      <>
-        <Hero />
-        <About />
-        <ServicesSection />
-        <PracticeAreasSection />
-        <WhyChooseUs />
-        <ClientsSection />
-        <Testimonials />
-        <ContactSection />
-      </>
-    );
+    return <NotFound />;
   };
 
+  const seo = PAGE_SEO[currentHash];
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative font-sans antialiased overflow-x-hidden selection:bg-[#b5945b]/10 selection:text-[#826639]">
       
       {/* Primary Sticky Route-aware Header */}
@@ -120,7 +143,10 @@ export default function App() {
 
       {/* Conditionally Rendered Content Block */}
       <main className="relative min-h-[60vh]">
-        {renderContent()}
+        {seo && <PageSeo {...seo} />}
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+          {renderContent()}
+        </Suspense>
       </main>
 
       {/* Footer Block */}
@@ -130,5 +156,6 @@ export default function App() {
       <FloatingAssistant />
 
     </div>
+    </MotionConfig>
   );
 }

@@ -100,7 +100,7 @@ export default function PracticeAreasSection() {
             <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
               Comprehensive Practice Areas
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg">
+            <p className="text-sm text-slate-500 font-sans max-w-lg">
               Our legal network operates across multiple high-stakes judicial tiers, tribunals, and regulatory commissions.
             </p>
             <div className="w-12 h-0.5 bg-[#b5945b] mt-2" />

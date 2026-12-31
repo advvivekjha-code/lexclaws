@@ -21,7 +21,7 @@ export default function ContactSection() {
           <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
             Seamless Communication Options
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg mx-auto">
+          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto">
             Get in touch with us directly via phone, WhatsApp, or email to discuss your case details with a senior advocate.
           </p>
           <div className="w-12 h-0.5 bg-[#b5945b] mx-auto rounded-full mt-4" />
@@ -43,7 +43,7 @@ export default function ContactSection() {
                 href={`tel:${BRAND_INFO.phone}`}
                 className="text-xs font-sans font-bold text-[#826639] hover:underline uppercase tracking-wider block"
               >
-                +91 99997 14349
+                {BRAND_INFO.phone}
               </a>
             </div>
           </div>
@@ -81,9 +81,9 @@ export default function ContactSection() {
             <div className="pt-4 mt-4 border-t border-slate-100">
               <a
                 href={`mailto:${BRAND_INFO.email}`}
-                className="text-xs font-sans font-bold text-[#826639] hover:underline uppercase tracking-wider block"
+                className="text-xs font-sans font-bold text-[#826639] hover:underline break-all block"
               >
-                info@lexclaws.com
+                {BRAND_INFO.email}
               </a>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function ContactSection() {
                 <MapPin className="w-5 h-5" />
               </div>
               <h4 className="font-serif font-bold text-slate-900 text-sm">Headquarters Timings</h4>
-              <p className="text-xs text-slate-500 font-sans font-light">New Delhi, Delhi, India. Operating Monday to Saturday: 10:00 AM – 7:00 PM.</p>
+              <p className="text-xs text-slate-500 font-sans font-light">{BRAND_INFO.location}. {BRAND_INFO.hours}.</p>
             </div>
             <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-slate-400" />

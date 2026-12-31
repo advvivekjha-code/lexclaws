@@ -117,7 +117,7 @@ export default function ClientsSection() {
             Trusted by Creators, Startups & Global Enterprises
           </h2>
           <div className="w-16 h-[2px] bg-[#b5945b] mx-auto mt-4"></div>
-          <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed sm:leading-loose tracking-wide max-w-2xl mx-auto">
+          <p className="text-sm text-slate-600 font-sans leading-relaxed sm:leading-loose tracking-wide max-w-2xl mx-auto">
             From single-member startups to high-volume cross-border exporters, we manage compliance filings, statutory registrations, and IP safeguards.
           </p>
         </div>
@@ -161,7 +161,7 @@ export default function ClientsSection() {
                     {segment.name}
                   </h3>
                   
-                  <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed sm:leading-loose tracking-wide mt-2.5">
+                  <p className="text-sm text-slate-600 font-sans leading-relaxed sm:leading-loose tracking-wide mt-2.5">
                     {segment.description}
                   </p>
                 </div>
@@ -204,7 +204,7 @@ export default function ClientsSection() {
             <h3 className="text-xl sm:text-2xl font-serif font-bold tracking-tight text-white leading-tight">
               Design a Proper 6-Dimension Compliance Framework
             </h3>
-            <p className="text-xs sm:text-sm text-slate-350 leading-relaxed font-sans tracking-wide">
+            <p className="text-sm text-slate-350 leading-relaxed font-sans tracking-wide">
               Secure dedicated counsel for Books of Accounts, periodic GST filings, active Trademark protection registry, ROC secretarial governance, and TDS compliance starting immediately.
             </p>
           </div>

@@ -7,7 +7,7 @@ import { useWordPressPost } from '../../hooks/useWordPressPosts';
 import { useSeo } from '../../hooks/useSeo';
 
 export default function BlogDetailPage() {
-  const [postId, setPostId] = useState('');
+  const [postId, setPostId] = useState(() => window.location.hash.split('/').pop() ?? '');
   const [popupState, setPopupState] = useState<{ isOpen: boolean; type: 'call' | 'whatsapp' | null; contextName: string }>({
     isOpen: false,
     type: null,
@@ -18,7 +18,6 @@ export default function BlogDetailPage() {
     const handleHashChange = () => {
       const hash = window.location.hash; // e.g. "#/updates/account-freeze"
       const segments = hash.split('/');
-      const postId = segments[segments.length - 1];
       setPostId(segments[segments.length - 1]);
     };
 
@@ -49,7 +48,7 @@ export default function BlogDetailPage() {
 
   if (loading) {
     return (
-      <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen flex items-center justify-center text-center px-4">
+      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex items-center justify-center text-center px-4">
         <p className="text-sm text-slate-500 font-sans font-light">Loading article…</p>
       </div>
     );
@@ -57,10 +56,10 @@ export default function BlogDetailPage() {
 
   if (error) {
     return (
-      <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <HelpCircle className="w-14 h-14 text-[#826639] mb-4" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Article Unavailable</h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">{error}</p>
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">{error}</p>
         <button onClick={() => { window.location.hash = '#/updates'; }} className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-lg transition-colors">
           View All Updates
         </button>
@@ -70,10 +69,10 @@ export default function BlogDetailPage() {
 
   if (!post) {
     return (
-      <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <HelpCircle className="w-14 h-14 text-[#826639] mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Legal Article Not Found</h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
           The requested article has been relocated or is currently undergoing regulatory review.
         </p>
         <button
@@ -95,7 +94,7 @@ export default function BlogDetailPage() {
   };
 
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Back Link */}
@@ -161,7 +160,7 @@ export default function BlogDetailPage() {
             <h4 className="font-serif font-bold text-lg sm:text-xl text-slate-900">
               Facing issues regarding: <span className="text-[#826639]">{post.category}</span>?
             </h4>
-            <p className="text-xs sm:text-sm text-slate-500 font-sans font-light leading-relaxed">
+            <p className="text-sm text-slate-500 font-sans font-light leading-relaxed">
               Our legal panel can draft custom cease-and-desist warning letters, coordinate with nodal officers, file appeals in trial courts, or arrange mutual dispute mediation sessions immediately.
             </p>
           </div>

@@ -22,6 +22,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import ContactPopups from '../ContactPopups';
+import { useSeo } from '../../hooks/useSeo';
 
 // Fast Lucide Icon Resolver
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -68,12 +69,17 @@ export default function ServiceDetailPage() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  useSeo({
+    title: service ? `${service.title} | Lex Claws` : 'Service Not Found | Lex Claws',
+    description: service?.description || 'Legal services from Lex Claws.',
+  });
+
   if (!service) {
     return (
-      <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <AlertCircle className="w-14 h-14 text-amber-600 mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Practice Area Not Found</h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
           The requested service page does not exist or has been relocated within our registry.
         </p>
         <button
@@ -97,7 +103,7 @@ export default function ServiceDetailPage() {
   };
 
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Back Link */}
@@ -149,10 +155,10 @@ export default function ServiceDetailPage() {
           </div>
 
           <div className="space-y-2 border-t border-slate-100 pt-6">
-            <p className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#826639]">
+            <p className="text-sm font-mono font-bold uppercase tracking-wider text-[#826639]">
               {service.tagline}
             </p>
-            <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
               {service.description}
             </p>
           </div>
@@ -172,7 +178,7 @@ export default function ServiceDetailPage() {
 
               {/* Text Blocks */}
               {sec.type === 'text' && sec.content && (
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
+                <p className="text-sm text-slate-600 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
                   {sec.content as string}
                 </p>
               )}
@@ -181,7 +187,7 @@ export default function ServiceDetailPage() {
               {sec.type === 'list' && Array.isArray(sec.content) && (
                 <ul className="space-y-3 pl-1">
                   {(sec.content as string[]).map((li, lIdx) => (
-                    <li key={lIdx} className="flex gap-3 items-start text-xs sm:text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
+                    <li key={lIdx} className="flex gap-3 items-start text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
                       <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{li}</span>
                     </li>
@@ -202,7 +208,7 @@ export default function ServiceDetailPage() {
                         <div className="space-y-0.5">
                           <h4 className="font-serif font-bold text-sm sm:text-base text-slate-900">{stepTitle}</h4>
                           {stepText && (
-                            <p className="text-xs sm:text-sm text-slate-600 font-sans font-normal leading-relaxed sm:leading-loose tracking-wide">{stepText}</p>
+                            <p className="text-sm text-slate-600 font-sans font-normal leading-relaxed sm:leading-loose tracking-wide">{stepText}</p>
                           )}
                         </div>
                       </div>
@@ -214,7 +220,7 @@ export default function ServiceDetailPage() {
               {/* Tabular Data Grid Block */}
               {sec.type === 'table' && sec.tableData && (
                 <div className="overflow-x-auto rounded-2xl border border-slate-150">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <table className="w-full text-left border-collapse text-sm">
                     <thead>
                       <tr className="bg-slate-900 text-white font-mono uppercase tracking-wider text-[10px]">
                         {sec.tableData.headers.map((th, hIdx) => (

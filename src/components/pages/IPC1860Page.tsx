@@ -112,7 +112,7 @@ export default function IPC1860Page() {
   };
 
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 animate-fade-in">
         
         {/* Page Header */}
@@ -123,11 +123,15 @@ export default function IPC1860Page() {
           <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 font-bold tracking-tight">
             Indian Penal Code, 1860
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
+          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
             Quick penal lookup tool designed to help clients understand bailability, court jurisdictions, and immediate defense actions.
           </p>
           <div className="w-16 h-1 bg-[#b5945b] mx-auto rounded-full" />
         </div>
+
+        <p role="note" className="bg-amber-50 border border-amber-200 text-amber-900 text-sm rounded-2xl px-5 py-4">
+          <strong>Please note:</strong> the Bharatiya Nyaya Sanhita, 2023 replaced the IPC from 1 July 2024. The IPC sections below apply to offences committed before that date.
+        </p>
 
         {/* Search & Filter Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-white border border-slate-150 p-4 rounded-3xl shadow-sm">
@@ -135,10 +139,11 @@ export default function IPC1860Page() {
             <Search className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Search IPC sections"
               placeholder="Search section (e.g. 420, Cheating)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs sm:text-sm pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-[#826639] rounded-xl outline-none"
+              className="w-full text-sm pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-[#826639] rounded-xl outline-none"
             />
           </div>
 
@@ -248,7 +253,7 @@ export default function IPC1860Page() {
                 {/* Statutory Definition */}
                 <div className="space-y-2">
                   <h4 className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase">STATUTORY GENERAL DEFINITION</h4>
-                  <p className="text-xs sm:text-sm text-slate-650 leading-relaxed sm:leading-loose font-serif italic font-normal tracking-wide">
+                  <p className="text-sm text-slate-650 leading-relaxed sm:leading-loose font-serif italic font-normal tracking-wide">
                     "{activeSection.description}"
                   </p>
                 </div>
@@ -259,7 +264,7 @@ export default function IPC1860Page() {
                     <ShieldAlert className="w-3.5 h-3.5 text-[#826639]" />
                     PENAL SENTENCING RANGE
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-700 font-sans leading-relaxed sm:leading-loose tracking-wide">
+                  <p className="text-sm text-slate-700 font-sans leading-relaxed sm:leading-loose tracking-wide">
                     {activeSection.punishment}
                   </p>
                 </div>
@@ -270,7 +275,7 @@ export default function IPC1860Page() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                     EXPERT DEFENSE TRIAL OUTLOOK
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide">
+                  <p className="text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide">
                     {activeSection.strategy}
                   </p>
                 </div>
@@ -305,7 +310,7 @@ export default function IPC1860Page() {
             ) : (
               <div className="bg-white border border-slate-150 rounded-3xl p-10 text-center shadow-sm">
                 <Scale className="w-12 h-12 text-[#826639] mx-auto opacity-30 mb-3 animate-spin" />
-                <p className="text-xs sm:text-sm text-slate-400 font-sans">Select any IPC statutory section on the left registry panel to inspect bail parameters, sentences, and defenses.</p>
+                <p className="text-sm text-slate-400 font-sans">Select any IPC statutory section on the left registry panel to inspect bail parameters, sentences, and defenses.</p>
               </div>
             )}
           </div>

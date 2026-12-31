@@ -1,10 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* In-between shades used by the components; Tailwind does not ship these. */
+  --color-slate-150: #eaeff5;
+  --color-slate-250: #d7dfe9;
+  --color-slate-350: #b0bccd;
+  --color-slate-450: #7c8ba1;
+  --color-slate-650: #3d4b5f;
+  --color-slate-850: #172033;
+  --color-emerald-650: #047857;
+  --color-red-650: #cb2020;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-scale-in: scale-in 0.25s ease-out both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+  }
 }
 
 @layer base {
@@ -26,41 +45,15 @@
   box-shadow: 0 10px 30px rgba(181, 148, 91, 0.12);
 }
 
-/* Focused UI element styles */
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) {
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 70px;
-  padding-top: 20px;
+:focus-visible {
+  outline: 2px solid #826639;
+  outline-offset: 3px;
 }
 
-/* Service Card Paragraphs - Line Spacing & Readability Optimization */
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-patent:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-copyright:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-trademark:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-secretarial-services:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-direct-taxes:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-gst:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-traffic-challan:nth-of-type(9) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-registration:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-bookkeeping:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-bareacts:nth-of-type(10) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > section#services:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-Indianpenalcode:nth-of-type(11) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-trademark:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-copyright:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-patent:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-secretarial-services:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-direct-taxes:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-gst:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-traffic-challan:nth-of-type(9) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-registration:nth-of-type(8) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-bookkeeping:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-bareacts:nth-of-type(10) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1),
-div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section#services:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div#service-card-Indianpenalcode:nth-of-type(11) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1) {
-  line-height: 1.8 !important;
-  letter-spacing: 0.01em !important;
-  font-weight: 400 !important;
-  color: #826639 !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
-
-

@@ -4,13 +4,13 @@ import { Shield, Coins, Award, Scale } from 'lucide-react';
 
 export default function ServicesShowcasePage() {
   return (
-    <div className="bg-[#FCFAF6] min-h-screen pt-12">
+    <div className="bg-[#FCFAF6] min-h-screen pt-[105px] sm:pt-[118px]">
       {/* Intro Hero Block */}
       <div className="bg-slate-950 text-white py-16 sm:py-20 border-b-2 border-[#b5945b]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <span className="text-xs font-mono tracking-[0.3em] text-[#b5945b] uppercase block">LEX CLAWS CATALOGUE</span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">Our Services Portfolio</h1>
-          <p className="text-xs sm:text-sm text-slate-400 font-light max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm text-slate-400 font-light max-w-lg mx-auto leading-relaxed">
             From company formation to intellectual property registrations, tax compliance, and court trials, we provide robust, reliable, and affordable legal support.
           </p>
           

@@ -113,7 +113,7 @@ export default function WhyChooseUs() {
                       <h3 className="font-serif font-bold text-lg text-slate-950 mb-2">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide">
+                      <p className="text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide">
                         {item.description}
                       </p>
                     </div>

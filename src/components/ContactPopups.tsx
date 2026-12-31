@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Phone, X, AlertCircle, MessageCircle, Clock, Calendar } from 'lucide-react';
 import { BRAND_INFO } from '../data';
 
@@ -11,15 +11,41 @@ interface ContactPopupsProps {
 }
 
 export default function ContactPopups({ isOpen, type, contextName, customMessage, onClose }: ContactPopupsProps) {
-  // Prevent background scrolling when modal is open
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // While open: lock page scroll, keep keyboard focus inside, close on Escape,
+  // and hand focus back to the button that opened the dialog.
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = dialogRef.current.querySelectorAll<HTMLElement>('a[href], button');
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      opener?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -43,8 +69,13 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
 
   return (
     <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={type === 'whatsapp' ? 'Contact us on WhatsApp' : 'Call us'}
+      tabIndex={-1}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
+      className="outline-none overflow-y-auto fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
     >
       {type === 'whatsapp' ? (
         /* WHATSAPP POPUP - Matches Mockup Exactly */
@@ -80,7 +111,7 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
             <p className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase mb-2">
               PRE-POPULATED INTAKE QUERY
             </p>
-            <div className="bg-[#FAF8F5] border border-slate-200/60 rounded-2xl p-4.5 text-xs sm:text-sm text-slate-700 font-serif italic leading-relaxed">
+            <div className="bg-[#FAF8F5] border border-slate-200/60 rounded-2xl p-4.5 text-sm text-slate-700 font-serif italic leading-relaxed">
               "{prePopulatedQuery}"
             </div>
           </div>

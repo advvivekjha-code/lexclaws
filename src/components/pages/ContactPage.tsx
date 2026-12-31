@@ -49,7 +49,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Page Header */}
@@ -60,7 +60,7 @@ export default function ContactPage() {
           <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 font-bold tracking-tight">
             Contact Lex Claws
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
+          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
             Reach out to our senior counsel offices or schedule a virtual advisory consult.
           </p>
           <div className="w-16 h-1 bg-[#b5945b] mx-auto rounded-full" />
@@ -145,7 +145,7 @@ export default function ContactPage() {
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
                 <h3 className="font-serif font-bold text-2xl text-slate-900">Legal Intake Submitted Successfully</h3>
-                <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-slate-500 font-sans max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{formState.name}</strong>. Our legal dispatch coordinators have logged your brief for <strong>{formState.service || 'General Legal Consultation'}</strong>. We will review the credentials and call you back within 2 business hours.
                 </p>
                 <button
@@ -161,7 +161,7 @@ export default function ContactPage() {
                   <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900">
                     Online Intake / Briefing Form
                   </h3>
-                  <p className="text-xs text-slate-405 font-light mt-1 font-sans">
+                  <p className="text-xs text-slate-400 font-light mt-1 font-sans">
                     Fill out our statutory briefing template to speed up initial attorney vetting.
                   </p>
                 </div>
@@ -175,12 +175,13 @@ export default function ContactPage() {
                     <input
                       id="name-input"
                       type="text"
+                      autoComplete="name"
                       name="name"
                       required
                       value={formState.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Sumit Pal"
-                      className="w-full text-xs sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors"
+                      className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors"
                     />
                   </div>
 
@@ -192,12 +193,15 @@ export default function ContactPage() {
                     <input
                       id="phone-input"
                       type="tel"
+                      autoComplete="tel"
+                      pattern="[0-9+\s\-]{10,16}"
+                      title="Enter a valid phone number, for example +91 98765 43210"
                       name="phone"
                       required
                       value={formState.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. +91 70656 67880"
-                      className="w-full text-xs sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors"
+                      className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -211,11 +215,12 @@ export default function ContactPage() {
                     <input
                       id="email-input"
                       type="email"
+                      autoComplete="email"
                       name="email"
                       value={formState.email}
                       onChange={handleInputChange}
                       placeholder="e.g. user@example.com"
-                      className="w-full text-xs sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors"
+                      className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors"
                     />
                   </div>
 
@@ -229,7 +234,7 @@ export default function ContactPage() {
                       name="service"
                       value={formState.service}
                       onChange={handleInputChange}
-                      className="w-full text-xs sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors cursor-pointer"
+                      className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors cursor-pointer"
                     >
                       <option value="">-- General consultation --</option>
                       {SERVICES_DATA.map(s => (
@@ -251,12 +256,12 @@ export default function ContactPage() {
                     value={formState.message}
                     onChange={handleInputChange}
                     placeholder="Provide a general context of the issue (no sensitive passwords or private pins required)..."
-                    className="w-full text-xs sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors resize-none"
+                    className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors resize-none"
                   />
                 </div>
 
                 {sendFailed && (
-                  <p role="alert" className="text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 font-sans">
+                  <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 font-sans">
                     Your inquiry could not be sent. Please try again, or call us at{' '}
                     <a href={`tel:${BRAND_INFO.phone}`} className="font-semibold underline">{BRAND_INFO.phone}</a>.
                   </p>
@@ -285,7 +290,7 @@ export default function ContactPage() {
             </h3>
             <p className="text-xs text-slate-500 font-sans font-light">Tis Hazari Court, Delhi, India map reference and transport hub coordination.</p>
           </div>
-          <div className="w-full aspect-[21/9] rounded-3xl overflow-hidden border border-slate-150 shadow-md">
+          <div className="w-full aspect-[4/3] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-slate-150 shadow-md">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.817349942738!2d77.19973217630748!3d28.665171975645617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd8091ecfbf3%3A0x4a47a1ec68b556b6!2sTis%20Hazari%20Court%2C%20Delhi!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
               className="w-full h-full border-0"

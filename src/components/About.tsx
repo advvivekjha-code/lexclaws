@@ -50,7 +50,7 @@ export default function About() {
             {/* Mission Card */}
             <motion.div
               whileHover={{ y: -5 }}
-              className="p-6 bg-white rounded-xl border border-slate-105 shadow-sm hover:shadow-md transition-all duration-300"
+              className="p-6 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300"
             >
               <div className="flex gap-4 items-start">
                 <div className="w-12 h-12 rounded-lg bg-[#F5F1E6] flex items-center justify-center shrink-0">
@@ -58,7 +58,7 @@ export default function About() {
                 </div>
                 <div>
                   <h4 className="font-serif font-bold text-lg text-slate-900 mb-1.5">Our Mission</h4>
-                  <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed">
+                  <p className="text-sm text-slate-600 font-sans leading-relaxed">
                     "{BRAND_INFO.mission}"
                   </p>
                 </div>
@@ -68,7 +68,7 @@ export default function About() {
             {/* Vision Card */}
             <motion.div
               whileHover={{ y: -5 }}
-              className="p-6 bg-white rounded-xl border border-slate-105 shadow-sm hover:shadow-md transition-all duration-300"
+              className="p-6 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300"
             >
               <div className="flex gap-4 items-start">
                 <div className="w-12 h-12 rounded-lg bg-[#F5F1E6] flex items-center justify-center shrink-0">
@@ -76,7 +76,7 @@ export default function About() {
                 </div>
                 <div>
                   <h4 className="font-serif font-bold text-lg text-slate-900 mb-1.5">Our Vision</h4>
-                  <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed">
+                  <p className="text-sm text-slate-600 font-sans leading-relaxed">
                     "{BRAND_INFO.vision}"
                   </p>
                 </div>
@@ -100,7 +100,7 @@ export default function About() {
                   <h4 className="font-sans font-semibold text-slate-950 text-sm sm:text-base">
                     {item.title}
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed font-light">
+                  <p className="text-sm text-slate-600 font-sans leading-relaxed font-light">
                     {item.desc}
                   </p>
                 </div>

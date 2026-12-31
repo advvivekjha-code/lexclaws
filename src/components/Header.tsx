@@ -32,6 +32,18 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
     };
   }, []);
 
+  // Lock page scroll behind the open mobile menu, and let Escape close it.
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && setIsOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   const currentRoute = propRoute || localRoute;
 
   const navItems = [
@@ -71,7 +83,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
             : 'max-h-12 py-2 px-3 sm:py-2.5 sm:px-4 opacity-100'
         }`}
       >
-        <Scale className="w-3.5 h-3.5 text-[#b5945b] animate-spin-slow flex-shrink-0" />
+        <Scale className="w-3.5 h-3.5 text-[#b5945b] flex-shrink-0" />
         <span className="truncate">Lex Claws Legal Portal • 24/7 Virtual Consultation Active & Responsive</span>
       </div>
 
@@ -86,7 +98,9 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo Brand */}
-            <div
+            <a
+              href="#/"
+              aria-label="Lex Claws home"
               id="header-brand"
               className="flex items-center gap-2 cursor-pointer group flex-shrink-0"
               onClick={() => handleNavClick('#/')}
@@ -102,13 +116,15 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                   {BRAND_INFO.tagline}
                 </span>
               </div>
-            </div>
+            </a>
 
             {/* Desktop Navigation - Responsive font size and gap spacing */}
             <nav id="desktop-nav" className="hidden lg:flex items-center gap-6 xl:gap-8">
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.id}
+                  href={item.hash}
+                  aria-current={isItemActive(item.id) ? 'page' : undefined}
                   onClick={() => handleNavClick(item.hash)}
                   className={`text-xs xl:text-sm font-semibold tracking-wider uppercase transition-colors relative py-1 cursor-pointer ${
                     isItemActive(item.id)
@@ -120,7 +136,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                   {isItemActive(item.id) && (
                     <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#826639] rounded" />
                   )}
-                </button>
+                </a>
               ))}
             </nav>
 
@@ -133,12 +149,13 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 <Phone className="w-3.5 h-3.5 text-[#826639]" />
                 <span>Call Team</span>
               </a>
-              <button
+              <a
+                href="#/contact"
                 onClick={() => handleNavClick('#/contact')}
                 className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-[10px] xl:text-xs font-bold uppercase tracking-wider py-2 px-3 xl:py-2.5 xl:px-5 rounded transition-all duration-300 shadow-sm hover:shadow-[#b5945b]/10 hover:shadow-md text-white"
               >
                 Book Consultancy
-              </button>
+              </a>
             </div>
 
             {/* Mobile Menu Toggler */}
@@ -146,8 +163,10 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
               <button
                 id="mobile-menu-toggle"
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-slate-800 hover:text-[#826639] p-2 focus:outline-none"
-                aria-label="Toggle menu"
+                className="text-slate-800 hover:text-[#826639] p-2 "
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
+                aria-controls="mobile-nav-overlay"
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -166,9 +185,11 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
         >
           <div className="space-y-3">
             {navItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                onClick={() => handleNavClick(item.hash)}
+                href={item.hash}
+                  aria-current={isItemActive(item.id) ? 'page' : undefined}
+                  onClick={() => handleNavClick(item.hash)}
                 className={`w-full text-left font-serif text-lg py-3 px-4 rounded-md transition-all flex items-center justify-between ${
                   isItemActive(item.id)
                     ? 'bg-[#F5F1E6]/40 text-[#826639] font-semibold border-l-2 border-[#b5945b]'
@@ -179,7 +200,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 <span className="text-[11px] font-mono opacity-40">
                   {isItemActive(item.id) ? 'active' : ''}
                 </span>
-              </button>
+              </a>
             ))}
           </div>
 
@@ -195,12 +216,13 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 <Phone className="w-3.5 h-3.5 text-[#826639]" />
                 Call Advocate
               </a>
-              <button
+              <a
+                href="#/contact"
                 onClick={() => handleNavClick('#/contact')}
                 className="bg-slate-900 hover:bg-[#826639] text-white text-xs font-semibold py-3 px-4 rounded text-center transition-colors"
               >
                 Consult Online
-              </button>
+              </a>
             </div>
           </div>
         </div>

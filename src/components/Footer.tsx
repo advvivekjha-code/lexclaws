@@ -42,7 +42,7 @@ export default function Footer({ onScrollToSection }: FooterProps) {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
+            <p className="text-sm text-slate-400 font-light leading-relaxed">
               Bridging the gap between people and the legal system with professional excellence, transparent timelines, and strict privacy. Registered and based in New Delhi, India.
             </p>
 
@@ -88,12 +88,13 @@ export default function Footer({ onScrollToSection }: FooterProps) {
                 { label: 'Contact Us', hash: '#/contact' },
               ].map((item) => (
                 <li key={item.label}>
-                  <button
+                  <a
+                    href={item.hash}
                     onClick={() => handleLinkClick(item.hash)}
                     className="cursor-pointer text-slate-400 hover:text-white hover:underline block text-left"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -149,11 +150,11 @@ export default function Footer({ onScrollToSection }: FooterProps) {
             © {new Date().getFullYear()} Lex Claws. All rights reserved.
           </span>
           <div className="flex flex-wrap gap-4.5 text-[11px] text-slate-500 font-light">
-            <button onClick={() => handleLinkClick('#/privacy')} className="hover:underline cursor-pointer">Privacy Policy</button>
+            <a href="#/privacy" onClick={() => handleLinkClick('#/privacy')} className="hover:underline cursor-pointer">Privacy Policy</a>
             <span>•</span>
-            <button onClick={() => handleLinkClick('#/terms')} className="hover:underline cursor-pointer">Terms & Conditions</button>
+            <a href="#/terms" onClick={() => handleLinkClick('#/terms')} className="hover:underline cursor-pointer">Terms & Conditions</a>
             <span>•</span>
-            <button onClick={() => handleLinkClick('#/refund')} className="hover:underline cursor-pointer">Cancellation & Refunds</button>
+            <a href="#/refund" onClick={() => handleLinkClick('#/refund')} className="hover:underline cursor-pointer">Cancellation & Refunds</a>
           </div>
         </div>
 

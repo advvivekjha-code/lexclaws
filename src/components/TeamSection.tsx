@@ -158,7 +158,7 @@ export default function TeamSection() {
               Meet Our Specialists & Consultants
             </h2>
             <div className="w-16 h-[2px] bg-[#b5945b] mt-4"></div>
-            <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed sm:leading-loose tracking-wide">
+            <p className="text-sm text-slate-600 font-sans leading-relaxed sm:leading-loose tracking-wide">
               A cohesive team of legal counsel, chartered accountants, and company secretaries providing premium defense and corporate filing standards.
             </p>
           </div>
@@ -261,7 +261,7 @@ export default function TeamSection() {
                           {member.specialty}
                         </p>
 
-                        <p className="text-xs sm:text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide min-h-[96px] line-clamp-4">
+                        <p className="text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide min-h-[96px] line-clamp-4">
                           {member.bio}
                         </p>
                       </div>

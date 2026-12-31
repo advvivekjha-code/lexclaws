@@ -81,7 +81,7 @@ export default function Testimonials() {
                 <Quote className="w-8 h-8 text-[#b5945b]/15" />
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide italic">
+              <p className="text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide italic">
                 "{TESTIMONIALS_DATA[currentIndex].content}"
               </p>
             </div>

@@ -34,7 +34,7 @@ export default function BlogsSection() {
           <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
             Legal Updates & News
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-md mx-auto">
+          <p className="text-sm text-slate-500 font-sans max-w-md mx-auto">
             Stay updated with recent court judgments, consumer rights guidelines, and brand protection blueprints.
           </p>
           <div className="w-12 h-1 bg-[#b5945b] mx-auto rounded-full" />
@@ -105,7 +105,7 @@ export default function BlogsSection() {
                   <h3 className="font-serif font-bold text-lg text-slate-900 hover:text-[#826639] transition-colors leading-snug">
                     {post.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 font-sans font-normal leading-relaxed sm:leading-loose tracking-wide">
+                  <p className="text-sm text-slate-600 font-sans font-normal leading-relaxed sm:leading-loose tracking-wide">
                     {post.excerpt}
                   </p>
                 </div>
@@ -123,7 +123,7 @@ export default function BlogsSection() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white border border-dashed border-slate-205 rounded-2xl">
+          <div className="text-center py-16 bg-white border border-dashed border-slate-200 rounded-2xl">
             <p className="text-slate-500 font-sans text-sm">No articles match your search or filters.</p>
             <button
               onClick={() => {
@@ -196,7 +196,7 @@ export default function BlogsSection() {
                 </div>
 
                 {/* Article Body */}
-                <div className="prose max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed sm:leading-loose font-sans space-y-4 pt-2 font-normal tracking-wide">
+                <div className="prose max-w-none text-sm text-slate-700 leading-relaxed sm:leading-loose font-sans space-y-4 pt-2 font-normal tracking-wide">
                   <p className="font-medium text-slate-800 leading-relaxed uppercase tracking-wide text-[11px] font-mono text-[#826639]">
                     PREPARED BY LEX CLAWS LEGAL POLICY OFFICE • NEW DELHI
                   </p>

@@ -54,7 +54,7 @@ export default function BlogIndexPage() {
   };
 
   return (
-    <div className="py-24 sm:py-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Page Header */}
@@ -65,7 +65,7 @@ export default function BlogIndexPage() {
           <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 font-bold tracking-tight">
             Legal Updates & Articles
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
+          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
             Plain translations of statutory laws, Supreme Court verdicts, and public advisory guidelines written by our senior advocates.
           </p>
           <div className="w-16 h-1 bg-[#b5945b] mx-auto rounded-full" />
@@ -78,10 +78,11 @@ export default function BlogIndexPage() {
             <Search className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Search legal articles"
               placeholder="Search legal articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs sm:text-sm pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-[#826639] hover:border-[#b5945b] rounded-xl outline-none transition-colors"
+              className="w-full text-base sm:text-sm pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-[#826639] hover:border-[#b5945b] rounded-xl outline-none transition-colors"
             />
           </div>
 
@@ -155,7 +156,7 @@ export default function BlogIndexPage() {
                     <h3 className="font-serif font-bold text-lg text-slate-900 group-hover:text-[#826639] transition-colors line-clamp-2 leading-snug">
                       {blog.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-505 font-light leading-relaxed font-sans line-clamp-3">
+                    <p className="text-sm text-slate-500 font-light leading-relaxed font-sans line-clamp-3">
                       {blog.excerpt}
                     </p>
                   </div>
