@@ -91,7 +91,7 @@ export default function ServicesSection({ showAllByDefault = false }: ServicesSe
   };
 
   return (
-    <section id="services" className="py-16 md:py-24 bg-[#FCFAF6] border-b border-[#b5945b]/10 relative">
+    <section id="services" className="py-6 lg:py-24 bg-[#FCFAF6] border-b border-[#b5945b]/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {!showAllByDefault && (
@@ -103,7 +103,7 @@ export default function ServicesSection({ showAllByDefault = false }: ServicesSe
         )}
 
         {/* Filter Category Tabs */}
-        <div id="service-category-tabs" className="flex flex-wrap sm:justify-start items-center gap-2 mb-8">
+        <div id="service-category-tabs" className="flex overflow-x-auto [scrollbar-width:none] -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:flex-wrap [&>button]:shrink-0 items-center gap-2 mb-5 lg:mb-8">
           {categories.map((cat) => (
             <button
               key={cat.id}

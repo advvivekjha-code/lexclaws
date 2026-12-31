@@ -32,6 +32,10 @@
 }
 
 @layer base {
+  a, button, summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-[#FCFAF6] text-slate-800 antialiased selection:bg-[#b5945b]/20 selection:text-[#826639] scroll-smooth;
   }

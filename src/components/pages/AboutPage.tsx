@@ -46,7 +46,7 @@ export default function AboutPage() {
         intro="Advocates and consultants in Delhi who explain the law in simple words."
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-20 md:space-y-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-24 space-y-10 lg:space-y-28">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <Reveal className="space-y-5 text-base text-slate-600 leading-relaxed">
             <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 text-balance">

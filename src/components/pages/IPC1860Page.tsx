@@ -127,7 +127,7 @@ export default function IPC1860Page() {
         title="IPC to BNS guide"
         intro="Common IPC sections with their new Bharatiya Nyaya Sanhita (BNS) numbers, punishment and bail position."
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12 animate-fade-in">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-16 space-y-12 animate-fade-in">
         
 
         <p role="note" className="bg-amber-50 border border-amber-200 text-amber-900 text-sm rounded-2xl px-5 py-4">
@@ -148,7 +148,7 @@ export default function IPC1860Page() {
             />
           </div>
 
-          <div className="md:col-span-8 flex flex-wrap gap-1.5 justify-start md:justify-end">
+          <div className="md:col-span-8 flex max-w-full overflow-x-auto [scrollbar-width:none] md:flex-wrap [&>button]:shrink-0 gap-1.5 md:justify-end">
             {categories.map(cat => (
               <button
                 key={cat}

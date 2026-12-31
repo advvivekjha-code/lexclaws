@@ -8,16 +8,16 @@ export default function SectionHeading({ label, title, intro, dark = false }: {
   dark?: boolean;
 }) {
   return (
-    <Reveal className="max-w-2xl mb-8 md:mb-10">
-      <p className={`flex items-center gap-3 text-sm font-semibold ${dark ? 'text-[#d3bf97]' : 'text-[#826639]'}`}>
+    <Reveal className="max-w-2xl mb-5 lg:mb-10">
+      <p className={`hidden lg:flex items-center gap-3 text-sm font-semibold ${dark ? 'text-[#d3bf97]' : 'text-[#826639]'}`}>
         <span aria-hidden="true" className="w-8 h-px bg-current" />
         {label}
       </p>
-      <h2 className={`mt-3 font-serif font-bold text-3xl sm:text-4xl tracking-tight text-balance ${dark ? 'text-white' : 'text-slate-900'}`}>
+      <h2 className={`lg:mt-3 font-serif font-bold text-2xl lg:text-4xl tracking-tight text-balance ${dark ? 'text-white' : 'text-slate-900'}`}>
         {title}
       </h2>
       {intro && (
-        <p className={`mt-3 text-base leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{intro}</p>
+        <p className={`mt-1.5 lg:mt-3 text-sm lg:text-base leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{intro}</p>
       )}
     </Reveal>
   );

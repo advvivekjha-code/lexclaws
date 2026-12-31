@@ -27,7 +27,7 @@ export default function PolicyPages() {
 
   if (!policyType) {
     return (
-      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <ShieldAlert className="w-14 h-14 text-amber-600 mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Page not found</h2>
         <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">
@@ -73,7 +73,7 @@ export default function PolicyPages() {
   const IconComponent = doc.icon;
 
   return (
-    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-fade-in">
         
         {/* Policy Document Card */}

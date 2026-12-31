@@ -56,7 +56,7 @@ export default function ContactPage() {
         title="Talk to us"
         intro="Call, message or fill in the form. We reply during working hours."
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-16 space-y-12">
         
 
         {/* Contact Info and Form Grid */}

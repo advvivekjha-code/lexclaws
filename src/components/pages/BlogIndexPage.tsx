@@ -62,7 +62,7 @@ export default function BlogIndexPage() {
         title="Legal updates and articles"
         intro="Indian laws and court procedures explained in simple words."
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-16 space-y-12">
         
 
         {/* Search and Filters row */}
@@ -81,7 +81,7 @@ export default function BlogIndexPage() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 justify-center">
+          <div className="flex max-w-full overflow-x-auto [scrollbar-width:none] md:flex-wrap [&>button]:shrink-0 gap-1.5 md:justify-center">
             {categories.map((cat) => (
               <button
                 key={cat}

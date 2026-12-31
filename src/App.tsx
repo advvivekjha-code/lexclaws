@@ -36,7 +36,7 @@ function PageSeo({ title, description }: { title: string; description: string })
 
 function NotFound() {
   return (
-    <div className="pt-36 pb-24 min-h-screen flex flex-col items-center justify-center text-center px-4">
+    <div className="pt-20 pb-10 lg:pt-36 lg:pb-24 min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
       <PageSeo title="Page Not Found | Lex Claws" description="This page does not exist." />
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Page Not Found</h1>
       <p className="text-sm text-slate-500 mt-2 mb-6">This page does not exist or has moved.</p>
@@ -117,7 +117,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative pb-[74px] lg:pb-0 font-sans antialiased overflow-x-clip selection:bg-[#b5945b]/10 selection:text-[#826639]">
+    <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 font-sans antialiased overflow-x-clip selection:bg-[#b5945b]/10 selection:text-[#826639]">
       
       {/* Primary Sticky Route-aware Header */}
       <Header />
@@ -134,7 +134,7 @@ export default function App() {
       <Footer />
 
       {/* Sticky Dual Floating Actions Panel (WhatsApp + Phone AI Bot Assistant) */}
-      <FloatingAssistant />
+      <FloatingAssistant route={currentHash} />
 
     </div>
     </MotionConfig>

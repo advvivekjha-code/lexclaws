@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SERVICES_DATA, RichService, BRAND_INFO } from '../../data';
 import {
+  ChevronDown,
   ShieldAlert,
   Users,
   GlobeLock,
@@ -42,6 +43,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export default function ServiceDetailPage() {
+  // Phones start with every section closed; wide screens show them all.
+  const [wide] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
   const [service, setService] = useState<RichService | null>(null);
   const [popupState, setPopupState] = useState<{ isOpen: boolean; type: 'call' | 'whatsapp' | null; contextName: string }>({
     isOpen: false,
@@ -76,7 +79,7 @@ export default function ServiceDetailPage() {
 
   if (!service) {
     return (
-      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <AlertCircle className="w-14 h-14 text-amber-600 mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Service not found</h2>
         <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">
@@ -103,8 +106,8 @@ export default function ServiceDetailPage() {
   };
 
   return (
-    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 lg:space-y-10">
         
         {/* Back Link */}
         <div>
@@ -118,7 +121,7 @@ export default function ServiceDetailPage() {
         </div>
 
         {/* Service Title Card Block */}
-        <div className="bg-white border border-slate-150 rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm space-y-6">
+        <div className="lg:bg-white lg:border border-slate-150 rounded-3xl lg:p-10 lg:shadow-sm space-y-4 lg:space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div className="flex gap-4.5 items-center">
               <div className="w-14 h-14 rounded-2xl bg-[#F5F1E6] flex items-center justify-center shrink-0">
@@ -154,7 +157,7 @@ export default function ServiceDetailPage() {
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-slate-100 pt-6">
+          <div className="space-y-2 lg:border-t border-slate-100 lg:pt-6">
             <p className="text-base font-semibold text-[#826639]">
               {service.tagline}
             </p>
@@ -165,16 +168,18 @@ export default function ServiceDetailPage() {
         </div>
 
         {/* Dynamic Detail Content Panels */}
-        <div className="space-y-8">
+        <div className="space-y-2.5 lg:space-y-8">
           {service.sections.map((sec, sIdx) => (
-            <div
-              key={sIdx}
-              className="bg-white border border-slate-150 rounded-3xl p-6 sm:p-8 md:p-9 shadow-sm space-y-4"
+            <details
+              key={`${service.id}-${sIdx}`}
+              open={wide}
+              className="group bg-white border border-slate-150 rounded-2xl lg:rounded-3xl px-4 sm:px-6 lg:p-9 lg:shadow-sm"
             >
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-                <span className="w-1.5 h-6 bg-[#b5945b] rounded-full" />
-                {sec.title}
-              </h3>
+              <summary className="flex items-center gap-3 py-4 lg:pt-0 lg:pb-3 lg:border-b border-slate-100 cursor-pointer lg:pointer-events-none list-none [&::-webkit-details-marker]:hidden">
+                <h2 className="flex-1 font-serif font-bold text-base lg:text-2xl leading-snug text-slate-900">{sec.title}</h2>
+                <ChevronDown aria-hidden="true" className="lg:hidden w-5 h-5 shrink-0 text-[#826639] transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <div className="pb-5 lg:pb-0 lg:pt-4">
 
               {/* Text Blocks */}
               {sec.type === 'text' && sec.content && (
@@ -245,7 +250,8 @@ export default function ServiceDetailPage() {
                   </table>
                 </div>
               )}
-            </div>
+              </div>
+            </details>
           ))}
         </div>
 

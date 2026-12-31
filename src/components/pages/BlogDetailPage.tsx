@@ -49,7 +49,7 @@ export default function BlogDetailPage() {
 
   if (loading) {
     return (
-      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex items-center justify-center text-center px-4">
+      <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen flex items-center justify-center text-center px-4">
         <p className="text-sm text-slate-500 font-sans">Loading article…</p>
       </div>
     );
@@ -57,7 +57,7 @@ export default function BlogDetailPage() {
 
   if (error) {
     return (
-      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <HelpCircle className="w-14 h-14 text-[#826639] mb-4" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Article Unavailable</h2>
         <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">{error}</p>
@@ -70,7 +70,7 @@ export default function BlogDetailPage() {
 
   if (!post) {
     return (
-      <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
+      <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <HelpCircle className="w-14 h-14 text-[#826639] mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Legal Article Not Found</h2>
         <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">
@@ -95,7 +95,7 @@ export default function BlogDetailPage() {
   };
 
   return (
-    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
+    <div className="pt-20 pb-10 lg:pt-40 lg:pb-28 bg-[#FCFAF6] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Back Link */}

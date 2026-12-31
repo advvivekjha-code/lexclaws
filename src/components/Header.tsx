@@ -77,7 +77,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
     >
       {/* Upper Announcement Information bar */}
       <div 
-        className={`bg-slate-900 text-white text-[11px] sm:text-xs text-center border-b border-white/5 flex items-center justify-center gap-2 transition-all duration-350 ease-in-out overflow-hidden relative z-50 ${
+        className={`hidden lg:flex bg-slate-900 text-white text-xs text-center border-b border-white/5 items-center justify-center gap-2 transition-all duration-350 ease-in-out overflow-hidden relative z-50 ${
           isScrolled 
             ? 'max-h-0 py-0 opacity-0 border-b-0' 
             : 'max-h-12 py-2 px-3 sm:py-2.5 sm:px-4 opacity-100'
@@ -91,8 +91,8 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
       <div
         className={`w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#FCFAF6]/90 backdrop-blur-md border-b border-[#b5945b]/10 py-2.5 shadow-sm'
-            : 'bg-[#FCFAF6] border-b border-transparent py-4 sm:py-5'
+            ? 'bg-[#FCFAF6]/90 backdrop-blur-md border-b border-[#b5945b]/10 py-2 lg:py-2.5 shadow-sm'
+            : 'bg-[#FCFAF6] border-b border-transparent py-2 lg:py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -159,11 +159,14 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
             </div>
 
             {/* Mobile Menu Toggler */}
-            <div className="lg:hidden flex items-center">
+            <div className="lg:hidden flex items-center gap-1">
+              <a href={`tel:${BRAND_INFO.phone}`} aria-label="Call us" className="flex w-11 h-11 items-center justify-center rounded-full bg-[#F5F1E6] text-[#826639] active:scale-95 transition-transform">
+                <Phone aria-hidden="true" className="w-5 h-5" />
+              </a>
               <button
                 id="mobile-menu-toggle"
                 onClick={() => setIsOpen(!isOpen)}
-                className="text-slate-800 hover:text-[#826639] p-2 "
+                className="flex w-11 h-11 items-center justify-center text-slate-800 hover:text-[#826639]"
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isOpen}
                 aria-controls="mobile-nav-overlay"
@@ -179,12 +182,10 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
       {isOpen && (
         <div
           id="mobile-nav-overlay"
-          className={`fixed inset-x-0 bottom-0 bg-[#FCFAF6] z-30 lg:hidden overflow-y-auto animate-fade-in py-6 px-4 flex flex-col justify-between transition-all duration-300 ${
-            isScrolled ? 'top-[52px]' : 'top-[88px] sm:top-[100px]'
-          }`}
+          className={`fixed inset-x-0 bottom-0 bg-[#FCFAF6] z-30 lg:hidden overflow-y-auto animate-fade-in py-6 px-4 flex flex-col justify-between transition-all duration-300 top-[60px]`}
         >
           <div className="space-y-3">
-            {navItems.map((item) => (
+            {[...navItems, { id: 'ipc', label: 'IPC to BNS guide', hash: '#/bareacts/ipc1860' }].map((item) => (
               <a
                 key={item.id}
                 href={item.hash}
@@ -197,9 +198,6 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 }`}
               >
                 <span>{item.label}</span>
-                <span className="text-[11px] font-mono opacity-40">
-                  
-                </span>
               </a>
             ))}
           </div>

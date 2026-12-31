@@ -20,8 +20,8 @@ export default function Footer({ onScrollToSection }: FooterProps) {
     <footer className="bg-slate-950 text-slate-400 font-sans border-t-2 border-[#b5945b]/30">
       
       {/* Upper footer links and brand */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 lg:py-14">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-5 md:gap-10">
           
           {/* Brand Col */}
           <div className="col-span-2 md:col-span-4 space-y-4">
@@ -77,7 +77,7 @@ export default function Footer({ onScrollToSection }: FooterProps) {
           </div>
 
           {/* Quick Nav Col */}
-          <div className="md:col-span-3 space-y-4">
+          <div className="hidden md:block md:col-span-3 space-y-4">
             <h4 className="font-serif font-bold text-sm text-white ">Quick Links</h4>
             <ul className="space-y-2.5 text-sm">
               {[
@@ -102,7 +102,7 @@ export default function Footer({ onScrollToSection }: FooterProps) {
           </div>
 
           {/* Practice Areas col */}
-          <div className="md:col-span-3 space-y-4">
+          <div className="hidden md:block md:col-span-3 space-y-4">
             <h4 className="font-serif font-bold text-sm text-white ">Areas of practice</h4>
             <ul className="space-y-2.5 text-sm">
               <li>Criminal cases and bail</li>
@@ -128,8 +128,8 @@ export default function Footer({ onScrollToSection }: FooterProps) {
         </div>
 
         {/* Professional Bar Council Disclaimer (Crucial for legal websites!) */}
-        <div className="mt-8 pt-8 border-t border-slate-900 relative">
-          <div className="bg-slate-900/40 border border-slate-900 p-4.5 rounded-xl space-y-2 text-sm leading-relaxed text-slate-400">
+        <div className="mt-5 lg:mt-8 lg:pt-8 lg:border-t border-slate-900 relative">
+          <div className="bg-slate-900/40 border border-slate-900 p-4 lg:p-4.5 rounded-xl space-y-1.5 text-xs lg:text-sm leading-relaxed text-slate-400">
             <div className="flex items-center gap-1.5 text-slate-400 font-sans font-semibold">
               <ShieldAlert className="w-4 h-4 text-[#b5945b]" />
               <span>Bar Council of India disclaimer</span>
@@ -141,11 +141,11 @@ export default function Footer({ onScrollToSection }: FooterProps) {
         </div>
 
         {/* Bottom copyright list */}
-        <div className="mt-8 pt-6 lg:pr-20 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="mt-5 lg:mt-8 lg:pt-6 lg:pr-20 lg:border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <span>
             © {new Date().getFullYear()} Lex Claws. All rights reserved.
           </span>
-          <div className="flex flex-wrap gap-4.5 text-sm text-slate-400">
+          <div className="flex flex-wrap justify-center gap-x-2.5 gap-y-1 lg:gap-4.5 text-xs lg:text-sm text-slate-400">
             <a href="#/privacy" onClick={() => handleLinkClick('#/privacy')} className="hover:underline cursor-pointer">Privacy Policy</a>
             <span>•</span>
             <a href="#/terms" onClick={() => handleLinkClick('#/terms')} className="hover:underline cursor-pointer">Terms & Conditions</a>
