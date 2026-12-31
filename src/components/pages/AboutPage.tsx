@@ -4,6 +4,7 @@ import { BRAND_INFO } from '../../data';
 import vivekJhaPhoto from '../../assets/team/vivek-jha.jpg';
 import parvatiJhaPhoto from '../../assets/team/parvati-jha.jpg';
 import priyaRanjanRoyPhoto from '../../assets/team/priya-ranjan-roy.jpg';
+import chandanDemoPortrait from '../../assets/team/chandan-chaudhary-demo.svg';
 
 // Without an image, the person's initials are shown.
 const team: { name: string; role: string; bio: string; image?: string }[] = [
@@ -28,6 +29,8 @@ const team: { name: string; role: string; bio: string; image?: string }[] = [
   {
     name: 'Chandan Kr. Chaudhary',
     role: 'Executive Director',
+    // Demo illustration: replace with his real photo.
+    image: chandanDemoPortrait,
     bio: 'Managing corporate compliance calendars, student/legal affairs, and firm operations with stellar precision.'
   }
 ];

@@ -136,7 +136,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative font-sans antialiased overflow-x-hidden selection:bg-[#b5945b]/10 selection:text-[#826639]">
+    <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative font-sans antialiased overflow-x-clip selection:bg-[#b5945b]/10 selection:text-[#826639]">
       
       {/* Primary Sticky Route-aware Header */}
       <Header />

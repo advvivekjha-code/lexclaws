@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BLOGS_DATA } from '../../data';
 import { Search, Calendar, Clock, BookOpen, ArrowRight, BookMarked } from 'lucide-react';
+import ServicesWhatsAppPanel from '../ServicesWhatsAppPanel';
 import { useWordPressPosts } from '../../hooks/useWordPressPosts';
 import { useSeo } from '../../hooks/useSeo';
 
@@ -104,7 +105,9 @@ export default function BlogIndexPage() {
           </div>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
         {/* Articles list grid */}
+        <div className="min-w-0">
         {loading ? (
           <div className="text-center py-20 bg-white border border-slate-150 rounded-3xl shadow-sm">
             <p className="text-sm text-slate-500 font-sans font-light">Loading the latest articles…</p>
@@ -120,7 +123,7 @@ export default function BlogIndexPage() {
             <p className="text-sm text-slate-500 font-sans font-light">No legal articles matched your current query criteria.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredBlogs.map((blog) => (
               <a
                 key={blog.id}
@@ -185,6 +188,12 @@ export default function BlogIndexPage() {
             {!hasMore && blogs.length > 0 && <p className="text-xs text-slate-400">You’re all caught up.</p>}
           </div>
         )}
+        </div>
+
+        <div className="h-full">
+          <ServicesWhatsAppPanel />
+        </div>
+        </div>
 
       </div>
     </div>

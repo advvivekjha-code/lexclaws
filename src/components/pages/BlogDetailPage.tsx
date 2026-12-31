@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BLOGS_DATA, BRAND_INFO } from '../../data';
 import { ArrowLeft, Calendar, Clock, MessageCircle, Phone, HelpCircle, BookOpen } from 'lucide-react';
 import MarkdownRenderer from '../MarkdownRenderer';
+import ArticleSidebar from '../ArticleSidebar';
 import ContactPopups from '../ContactPopups';
 import { useWordPressPost } from '../../hooks/useWordPressPosts';
 import { useSeo } from '../../hooks/useSeo';
@@ -95,7 +96,7 @@ export default function BlogDetailPage() {
 
   return (
     <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Back Link */}
         <div>
@@ -108,8 +109,9 @@ export default function BlogDetailPage() {
           </button>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-8 items-start">
         {/* Article Details Container */}
-        <article className="bg-white border border-slate-150 rounded-3xl p-6 sm:p-9 md:p-12 shadow-sm space-y-6">
+        <article className="min-w-0 lg:col-span-8 bg-white border border-slate-150 rounded-3xl p-6 sm:p-9 md:p-12 shadow-sm space-y-6">
           {/* Header Row */}
           <div className="space-y-4">
             <span className="text-[10px] font-mono font-bold tracking-wider text-[#826639] bg-[#FAF8F5] border border-[#b5945b]/20 px-3 py-1 rounded-full uppercase">
@@ -154,8 +156,12 @@ export default function BlogDetailPage() {
           </div>
         </article>
 
+        <div className="lg:col-span-4 lg:row-span-2 h-full">
+          <ArticleSidebar post={post} />
+        </div>
+
         {/* Context-aware Consult Box */}
-        <div className="bg-[#FAF8F5] border border-[#b5945b]/25 rounded-3xl p-6 sm:p-8 space-y-5">
+        <div className="lg:col-span-8 bg-[#FAF8F5] border border-[#b5945b]/25 rounded-3xl p-6 sm:p-8 space-y-5">
           <div className="space-y-1.5">
             <h4 className="font-serif font-bold text-lg sm:text-xl text-slate-900">
               Facing issues regarding: <span className="text-[#826639]">{post.category}</span>?
@@ -183,7 +189,7 @@ export default function BlogDetailPage() {
             </button>
           </div>
         </div>
-
+        </div>
       </div>
 
       {/* Render Dynamic Contact Popups */}

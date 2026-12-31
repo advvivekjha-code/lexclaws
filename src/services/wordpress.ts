@@ -48,6 +48,11 @@ function htmlToArticleText(html: string) {
   const element = document.createElement('div');
   element.innerHTML = html;
 
+  // textContent drops <br>, which would run separate lines together.
+  element.querySelectorAll('br').forEach((lineBreak) => {
+    lineBreak.replaceWith(lineBreak.closest('h1, h2, h3, h4, h5, h6, li') ? ' ' : '\n');
+  });
+
   // Preserve useful reading structure while keeping untrusted WordPress HTML out
   // of the React render tree.
   element.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
