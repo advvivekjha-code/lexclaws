@@ -11,7 +11,7 @@ export const BRAND_INFO = {
   location: 'Tis Hazari Courts, Delhi, 110054, India',
   hours: 'Monday-Friday: 9AM - 7PM',
   whatsapp: 'https://wa.me/917065667880?text=Hello%20Lex%20Claws%2C%20I%20would%20like%20to%20get%20a%20legal%20consultation.',
-  founded: 2025,
+  founded: 2022,
 };
 
 // Rich structure for our 11 services matching MD details

@@ -1,24 +1,27 @@
 import React from 'react';
 import { ShieldCheck, Target, Eye, Users, Calendar, Award, Scale, Video } from 'lucide-react';
 import { BRAND_INFO } from '../../data';
+import vivekJhaPhoto from '../../assets/team/vivek-jha.jpg';
+import parvatiJhaPhoto from '../../assets/team/parvati-jha.jpg';
+import priyaRanjanRoyPhoto from '../../assets/team/priya-ranjan-roy.jpg';
 
 const team = [
   {
     name: 'Vivek Jha',
     role: 'Founder',
-    image: 'https://www.lexclaws.com/assets/img/person/vivek.png',
+    image: vivekJhaPhoto,
     bio: 'Visionary legal advocate and chief strategist driving premium judicial consultations across corporate litigation and cyber law networks.'
   },
   {
     name: 'Parvati Jha',
     role: 'Co - Founder',
-    image: 'https://www.lexclaws.com/assets/img/person/parvati.png',
+    image: parvatiJhaPhoto,
     bio: 'Dedicated legal counselor specializing in family resolutions, alternative dispute mediations, and constitutional rights.'
   },
   {
     name: 'Priya Ranjan Roy',
     role: 'Co - Founder',
-    image: 'https://www.lexclaws.com/assets/img/person/priyaranjan.png',
+    image: priyaRanjanRoyPhoto,
     bio: 'Corporate advisory champion, executing direct/indirect tax strategy and multi-domain commercial litigations.'
   },
   {

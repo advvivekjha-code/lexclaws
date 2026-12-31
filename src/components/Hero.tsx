@@ -150,7 +150,7 @@ export default function Hero({ onScrollToSection }: HeroProps) {
                 </div>
 
                 <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-serif font-semibold text-slate-900 italic">
-                  <span>Adv. Board Directorate</span>
+                  <span>Advocate Vivek Jha</span>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#826639] not-italic">New Delhi</span>
                 </div>
               </div>

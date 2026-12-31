@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Mail, Phone, Clock, MapPin, CheckCircle2, Send, Scale } from 'lucide-react';
 import { BRAND_INFO, SERVICES_DATA } from '../../data';
 
+// Google Apps Script web app that emails each enquiry to contact.lexclaws@gmail.com
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyl_0IRYOsBrYnFbFd8kQMrxKyCsWv8IksAjbh3CruKyzXDTAWPZ-WVDYxXKxlkxKlS/exec';
+
 export default function ContactPage() {
   const [formState, setFormState] = useState({
     name: '',
@@ -11,6 +14,8 @@ export default function ContactPage() {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormState({
@@ -19,10 +24,28 @@ export default function ContactPage() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.name || !formState.phone) return;
-    setSubmitted(true);
+    if (sending || !formState.name.trim() || !formState.phone.trim()) return;
+    setSending(true);
+    setSendFailed(false);
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: new URLSearchParams({
+          ...formState,
+          service: formState.service || 'General consultation'
+        })
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error);
+      setSubmitted(true);
+    } catch (error) {
+      console.error('Contact form could not be sent', error);
+      setSendFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -232,13 +255,21 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {sendFailed && (
+                  <p role="alert" className="text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 font-sans">
+                    Your inquiry could not be sent. Please try again, or call us at{' '}
+                    <a href={`tel:${BRAND_INFO.phone}`} className="font-semibold underline">{BRAND_INFO.phone}</a>.
+                  </p>
+                )}
+
                 {/* Submit button */}
                 <button
                   type="submit"
-                  className="cursor-pointer w-full bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-4 rounded-xl text-center transition-all shadow-md flex items-center justify-center gap-2"
+                  disabled={sending}
+                  className="cursor-pointer disabled:opacity-60 disabled:cursor-wait w-full bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-4 rounded-xl text-center transition-all shadow-md flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Submit Legal Briefing Inquiry</span>
+                  <span>{sending ? 'Sending...' : 'Submit Legal Briefing Inquiry'}</span>
                 </button>
               </form>
             )}
