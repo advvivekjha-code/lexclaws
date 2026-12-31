@@ -94,7 +94,7 @@ export default function PracticeAreasSection() {
         {/* Header Block with Integrated Slider Navigation */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="text-left max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.25em] text-[#826639] font-sans font-semibold">
+            <span className="text-sm text-[#826639] font-sans font-semibold">
               Specialized Spheres
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
@@ -108,7 +108,7 @@ export default function PracticeAreasSection() {
 
           {/* Premium Carousel Arrow Controls */}
           <div className="flex items-center gap-3 self-start md:self-end">
-            <div className="text-xs font-mono text-slate-400 mr-2">
+            <div className="text-xs text-slate-500 mr-2">
               <span className="text-slate-800 font-bold">{currentIndex + 1}</span>
               <span className="mx-1">/</span>
               <span>{PRACTICE_AREAS.length}</span>
@@ -174,13 +174,13 @@ export default function PracticeAreasSection() {
                       <h3 className="font-serif font-bold text-base text-slate-900 leading-tight">
                         {area.name}
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide">
+                      <p className="text-xs text-slate-600 leading-relaxed sm:leading-relaxed font-sans font-normal tracking-wide">
                         {area.description}
                       </p>
                     </div>
 
                     {/* Micro Info bar inside active card */}
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] font-sans font-medium text-slate-400">
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-sans font-medium text-slate-500">
                       <span className="uppercase">Legislation Code</span>
                       <div className="flex items-center gap-1">
                         <Info className="w-3 h-3 text-[#826639]" />
@@ -227,7 +227,7 @@ export default function PracticeAreasSection() {
                 contextName: 'Practice Areas General Help Desk'
               });
             }}
-            className="w-full md:w-auto cursor-pointer bg-[#B5945B] hover:bg-[#9a7d4d] text-white text-xs font-semibold uppercase tracking-wider py-3 px-6 rounded transition-colors shadow-md active:scale-95"
+            className="w-full md:w-auto cursor-pointer bg-[#B5945B] hover:bg-[#9a7d4d] text-white text-xs font-semibold py-3 px-6 rounded transition-colors shadow-md active:scale-95"
           >
             Request Appointment Now
           </button>

@@ -1,3 +1,4 @@
+import PageHeader from '../PageHeader';
 import React, { useState } from 'react';
 import { Mail, Phone, Clock, MapPin, CheckCircle2, Send, Scale } from 'lucide-react';
 import { BRAND_INFO, SERVICES_DATA } from '../../data';
@@ -49,31 +50,23 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="bg-[#FCFAF6] min-h-screen">
+      <PageHeader
+        label="Contact"
+        title="Talk to us"
+        intro="Call, message or fill in the form. We reply during working hours."
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12">
         
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#826639] font-sans font-semibold">
-            Get In Touch
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 font-bold tracking-tight">
-            Contact Lex Claws
-          </h1>
-          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
-            Reach out to our senior counsel offices or schedule a virtual advisory consult.
-          </p>
-          <div className="w-16 h-1 bg-[#b5945b] mx-auto rounded-full" />
-        </div>
 
         {/* Contact Info and Form Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Coordinates */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="order-2 lg:order-none lg:col-span-4 space-y-6">
             <div className="bg-white border border-slate-150 rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm">
               <h3 className="font-serif font-bold text-xl text-slate-900 pb-3 border-b border-slate-100">
-                Our Office Details
+                Office details
               </h3>
               
               {/* Phone Coordinates */}
@@ -82,7 +75,7 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block font-bold">CALL TELEPHONE</span>
+                  <span className="text-xs text-slate-500 block font-bold">Phone</span>
                   <a href={`tel:${BRAND_INFO.phone}`} className="font-serif text-lg text-[#826639] font-bold hover:underline">
                     {BRAND_INFO.phone}
                   </a>
@@ -95,7 +88,7 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block font-bold">EMAIL ADDRESS</span>
+                  <span className="text-xs text-slate-500 block font-bold">Email</span>
                   <a href={`mailto:${BRAND_INFO.email}`} className="text-sm font-semibold text-slate-800 hover:text-[#826639] transition-colors hover:underline block">
                     {BRAND_INFO.email}
                   </a>
@@ -108,7 +101,7 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block font-bold">PHYSICAL LOCATION</span>
+                  <span className="text-xs text-slate-500 block font-bold">Address</span>
                   <p className="text-sm text-slate-800 font-medium">
                     {BRAND_INFO.location}
                   </p>
@@ -121,7 +114,7 @@ export default function ContactPage() {
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block font-bold">OPENING HOURS</span>
+                  <span className="text-xs text-slate-500 block font-bold">Hours</span>
                   <p className="text-sm text-slate-850 font-medium">
                     {BRAND_INFO.hours}
                   </p>
@@ -131,8 +124,8 @@ export default function ContactPage() {
 
             {/* Note Panel */}
             <div className="bg-[#FAF8F5] border border-[#b5945b]/20 p-5 rounded-2xl">
-              <p className="text-[11px] leading-relaxed text-slate-500 font-light font-sans">
-                <strong>Administrative Notice:</strong> Case records and briefing submissions are directly protected under Indian Evidence Act non-disclosure standard conventions.
+              <p className="text-[11px] leading-relaxed text-slate-500 font-sans">
+                <strong>Your privacy:</strong> we keep what you share confidential. Please do not send passwords, PINs or OTPs.
               </p>
             </div>
           </div>
@@ -144,32 +137,32 @@ export default function ContactPage() {
                 <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
-                <h3 className="font-serif font-bold text-2xl text-slate-900">Legal Intake Submitted Successfully</h3>
+                <h3 className="font-serif font-bold text-2xl text-slate-900">We have received your enquiry</h3>
                 <p className="text-sm text-slate-500 font-sans max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formState.name}</strong>. Our legal dispatch coordinators have logged your brief for <strong>{formState.service || 'General Legal Consultation'}</strong>. We will review the credentials and call you back within 2 business hours.
+                  Thank you, <strong>{formState.name}</strong>. Your enquiry is about <strong>{formState.service || 'a general consultation'}</strong>. We will contact you during working hours.
                 </p>
                 <button
                   onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', phone: '', service: '', message: '' }); }}
-                  className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all"
+                  className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold py-3.5 px-6 rounded-xl transition-all"
                 >
-                  Submit Another Inquiry
+                  Send another enquiry
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900">
-                    Online Intake / Briefing Form
+                    Send us your question
                   </h3>
-                  <p className="text-xs text-slate-400 font-light mt-1 font-sans">
-                    Fill out our statutory briefing template to speed up initial attorney vetting.
+                  <p className="text-xs text-slate-500 mt-1 font-sans">
+                    Only your name and phone number are required.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {/* Name field */}
                   <div className="space-y-1.5">
-                    <label htmlFor="name-input" className="text-xs font-mono font-bold tracking-wider text-slate-500 uppercase block">
+                    <label htmlFor="name-input" className="text-sm font-semibold text-slate-700 block">
                       Your Name *
                     </label>
                     <input
@@ -187,7 +180,7 @@ export default function ContactPage() {
 
                   {/* Phone field */}
                   <div className="space-y-1.5">
-                    <label htmlFor="phone-input" className="text-xs font-mono font-bold tracking-wider text-slate-500 uppercase block">
+                    <label htmlFor="phone-input" className="text-sm font-semibold text-slate-700 block">
                       Phone Number *
                     </label>
                     <input
@@ -209,7 +202,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {/* Email field */}
                   <div className="space-y-1.5">
-                    <label htmlFor="email-input" className="text-xs font-mono font-bold tracking-wider text-slate-500 uppercase block">
+                    <label htmlFor="email-input" className="text-sm font-semibold text-slate-700 block">
                       Your Email
                     </label>
                     <input
@@ -226,8 +219,8 @@ export default function ContactPage() {
 
                   {/* Service Sector dropdown */}
                   <div className="space-y-1.5">
-                    <label htmlFor="service-select" className="text-xs font-mono font-bold tracking-wider text-slate-500 uppercase block">
-                      Select Practice Area / Service
+                    <label htmlFor="service-select" className="text-sm font-semibold text-slate-700 block">
+                      Service
                     </label>
                     <select
                       id="service-select"
@@ -236,7 +229,7 @@ export default function ContactPage() {
                       onChange={handleInputChange}
                       className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors cursor-pointer"
                     >
-                      <option value="">-- General consultation --</option>
+                      <option value="">General consultation</option>
                       {SERVICES_DATA.map(s => (
                         <option key={s.id} value={s.title}>{s.title}</option>
                       ))}
@@ -246,8 +239,8 @@ export default function ContactPage() {
 
                 {/* Message Brief field */}
                 <div className="space-y-1.5">
-                  <label htmlFor="message-input" className="text-xs font-mono font-bold tracking-wider text-slate-500 uppercase block">
-                    Brief Statement of Legal Inquiry / Message
+                  <label htmlFor="message-input" className="text-sm font-semibold text-slate-700 block">
+                    What happened?
                   </label>
                   <textarea
                     id="message-input"
@@ -255,14 +248,14 @@ export default function ContactPage() {
                     rows={4}
                     value={formState.message}
                     onChange={handleInputChange}
-                    placeholder="Provide a general context of the issue (no sensitive passwords or private pins required)..."
+                    placeholder="A few lines about your problem. Hindi or English is fine."
                     className="w-full text-base sm:text-sm border border-slate-250/80 hover:border-[#b5945b] focus:border-[#826639] rounded-xl px-4 py-3 bg-slate-50/50 outline-none transition-colors resize-none"
                   />
                 </div>
 
                 {sendFailed && (
                   <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 font-sans">
-                    Your inquiry could not be sent. Please try again, or call us at{' '}
+                    Your enquiry could not be sent. Please try again, or call us at{' '}
                     <a href={`tel:${BRAND_INFO.phone}`} className="font-semibold underline">{BRAND_INFO.phone}</a>.
                   </p>
                 )}
@@ -271,10 +264,10 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="cursor-pointer disabled:opacity-60 disabled:cursor-wait w-full bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-4 rounded-xl text-center transition-all shadow-md flex items-center justify-center gap-2"
+                  className="cursor-pointer disabled:opacity-60 disabled:cursor-wait w-full bg-slate-900 hover:bg-[#826639] text-white text-base font-semibold py-4 rounded-xl text-center transition-all shadow-md flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{sending ? 'Sending...' : 'Submit Legal Briefing Inquiry'}</span>
+                  <span>{sending ? 'Sending...' : 'Send enquiry'}</span>
                 </button>
               </form>
             )}
@@ -286,9 +279,9 @@ export default function ContactPage() {
           <div className="space-y-1">
             <h3 className="font-serif font-bold text-xl text-slate-900 flex items-center gap-2">
               <Scale className="w-5 h-5 text-[#826639]" />
-              Geographic Registry & Office Headquarters
+              Find us
             </h3>
-            <p className="text-xs text-slate-500 font-sans font-light">Tis Hazari Court, Delhi, India map reference and transport hub coordination.</p>
+            <p className="text-xs text-slate-500 font-sans">Tis Hazari Courts, Delhi. Nearest metro: Tis Hazari (Red Line).</p>
           </div>
           <div className="w-full aspect-[4/3] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-slate-150 shadow-md">
             <iframe

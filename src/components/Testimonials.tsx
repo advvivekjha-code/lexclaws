@@ -20,7 +20,7 @@ export default function Testimonials() {
         
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#826639] font-sans font-semibold">
+          <span className="text-sm text-[#826639] font-sans font-semibold">
             Client Consensus
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
@@ -50,7 +50,7 @@ export default function Testimonials() {
                   ))}
                 </div>
 
-                <p className="text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide italic">
+                <p className="text-sm text-slate-650 leading-relaxed sm:leading-relaxed font-sans font-normal tracking-wide italic">
                   "{t.content}"
                 </p>
               </div>
@@ -58,9 +58,9 @@ export default function Testimonials() {
               <div className="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
                 <div>
                   <h4 className="font-serif font-bold text-slate-900 text-sm">{t.name}</h4>
-                  <span className="text-[11px] font-mono tracking-wider text-slate-400 uppercase">{t.role}</span>
+                  <span className="text-xs text-slate-500 ">{t.role}</span>
                 </div>
-                <div className="text-[10px] font-sans font-medium text-[#826639] bg-[#F5F1E6] px-2 py-0.5 rounded">
+                <div className="text-[11px] font-sans font-medium text-[#826639] bg-[#F5F1E6] px-2 py-0.5 rounded">
                   {t.date}
                 </div>
               </div>
@@ -81,7 +81,7 @@ export default function Testimonials() {
                 <Quote className="w-8 h-8 text-[#b5945b]/15" />
               </div>
 
-              <p className="text-sm text-slate-650 leading-relaxed sm:leading-loose font-sans font-normal tracking-wide italic">
+              <p className="text-sm text-slate-650 leading-relaxed sm:leading-relaxed font-sans font-normal tracking-wide italic">
                 "{TESTIMONIALS_DATA[currentIndex].content}"
               </p>
             </div>
@@ -89,9 +89,9 @@ export default function Testimonials() {
             <div className="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <h4 className="font-serif font-bold text-slate-900 text-sm">{TESTIMONIALS_DATA[currentIndex].name}</h4>
-                <p className="text-[10px] font-mono text-slate-400 uppercase">{TESTIMONIALS_DATA[currentIndex].role}</p>
+                <p className="text-xs text-slate-500 ">{TESTIMONIALS_DATA[currentIndex].role}</p>
               </div>
-              <span className="text-[10px] font-sans font-semibold text-[#826639] bg-[#F5F1E6] px-2 py-0.5 rounded self-start sm:self-center">
+              <span className="text-[11px] font-sans font-semibold text-[#826639] bg-[#F5F1E6] px-2 py-0.5 rounded self-start sm:self-center">
                 {TESTIMONIALS_DATA[currentIndex].date}
               </span>
             </div>
@@ -106,7 +106,7 @@ export default function Testimonials() {
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-slate-500 ">
               {currentIndex + 1} / {TESTIMONIALS_DATA.length}
             </span>
             <button

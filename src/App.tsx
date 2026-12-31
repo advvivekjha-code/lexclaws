@@ -5,15 +5,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingAssistant from './components/FloatingAssistant';
 
-// Landing Page Section Blocks
-import Hero from './components/Hero';
-import About from './components/About';
-import ServicesSection from './components/ServicesSection';
-import PracticeAreasSection from './components/PracticeAreasSection';
-import WhyChooseUs from './components/WhyChooseUs';
-import ClientsSection from './components/ClientsSection';
-import Testimonials from './components/Testimonials';
-import ContactSection from './components/ContactSection';
+import HomePage from './components/pages/HomePage';
 
 // Standalone Page Components, loaded only when visited
 const AboutPage = lazy(() => import('./components/pages/AboutPage'));
@@ -26,14 +18,14 @@ const PolicyPages = lazy(() => import('./components/pages/PolicyPages'));
 const IPC1860Page = lazy(() => import('./components/pages/IPC1860Page'));
 
 const PAGE_SEO: Record<string, { title: string; description: string }> = {
-  '#/': { title: 'Lex Claws | All in one legal solution', description: 'Legal help from Lex Claws, Delhi: litigation, trademark, company registration, GST, tax and cyber matters.' },
+  '#/': { title: 'Lex Claws | All in one legal solution', description: 'Bank account frozen, online fraud, FIR, divorce or property dispute? Talk to advocates at Tis Hazari Courts, Delhi and know your next step.' },
   '#/about': { title: 'About Us | Lex Claws', description: 'Meet the Lex Claws team and learn about our mission and vision.' },
   '#/services': { title: 'Legal Services | Lex Claws', description: 'Trademark, copyright, patent, company registration, GST, tax and other legal services from Lex Claws.' },
   '#/contact': { title: 'Contact Us | Lex Claws', description: 'Call, WhatsApp or email Lex Claws, near Tis Hazari Courts, Delhi.' },
   '#/privacy': { title: 'Privacy Policy | Lex Claws', description: 'How Lex Claws collects, uses and protects your data.' },
   '#/terms': { title: 'Terms of Service | Lex Claws', description: 'Terms for using the Lex Claws website.' },
   '#/refund': { title: 'Cancellation & Refund Policy | Lex Claws', description: 'Cancellation and refund terms for Lex Claws services.' },
-  '#/bareacts/ipc1860': { title: 'Indian Penal Code, 1860 | Lex Claws', description: 'Key sections of the Indian Penal Code, 1860, with punishment and bail information.' },
+  '#/bareacts/ipc1860': { title: 'IPC to BNS Guide | Lex Claws', description: 'Common IPC sections with their Bharatiya Nyaya Sanhita (BNS) numbers, punishment and bail information.' },
 };
 
 // Service and article pages set their own title from their content.
@@ -48,7 +40,7 @@ function NotFound() {
       <PageSeo title="Page Not Found | Lex Claws" description="This page does not exist." />
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Page Not Found</h1>
       <p className="text-sm text-slate-500 mt-2 mb-6">This page does not exist or has moved.</p>
-      <a href="#/" className="bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-lg transition-colors">
+      <a href="#/" className="bg-slate-900 hover:bg-[#826639] text-white text-sm font-semibold py-3 px-5 rounded-lg transition-colors">
         Return to Home
       </a>
     </div>
@@ -75,18 +67,7 @@ export default function App() {
   const renderContent = () => {
     // 1. Home / Landing Page
     if (currentHash === '#/' || currentHash === '') {
-      return (
-        <>
-          <Hero />
-          <About />
-          <ServicesSection />
-          <PracticeAreasSection />
-          <WhyChooseUs />
-          <ClientsSection />
-          <Testimonials />
-          <ContactSection />
-        </>
-      );
+      return <HomePage />;
     }
 
     // 2. About Us Standalone Page
@@ -136,7 +117,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative font-sans antialiased overflow-x-clip selection:bg-[#b5945b]/10 selection:text-[#826639]">
+    <div className="bg-[#FCFAF6] text-slate-800 min-h-screen relative pb-[74px] lg:pb-0 font-sans antialiased overflow-x-clip selection:bg-[#b5945b]/10 selection:text-[#826639]">
       
       {/* Primary Sticky Route-aware Header */}
       <Header />

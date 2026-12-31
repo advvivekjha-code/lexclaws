@@ -1,9 +1,11 @@
+import PageHeader from '../PageHeader';
 import React, { useState } from 'react';
 import { Search, Scale, ShieldAlert, CheckCircle2, ChevronRight, HelpCircle, Phone, MessageCircle } from 'lucide-react';
 import ContactPopups from '../ContactPopups';
 
 interface IPCSection {
   section: string;
+  bns: string;
   title: string;
   category: 'Body' | 'Property' | 'Matrimonial' | 'Trust' | 'General';
   description: string;
@@ -17,6 +19,7 @@ interface IPCSection {
 const IPC_DATABASE: IPCSection[] = [
   {
     section: 'Section 420',
+    bns: '318(4)',
     title: 'Cheating & Dishonestly Inducing Delivery of Property',
     category: 'Property',
     description: 'Deceiving any person and dishonestly inducing them to deliver any property, or to make, alter or destroy any valuable security.',
@@ -28,17 +31,19 @@ const IPC_DATABASE: IPCSection[] = [
   },
   {
     section: 'Section 498A',
+    bns: '85',
     title: 'Cruelty by Husband or Relatives of Husband',
     category: 'Matrimonial',
-    description: 'Subjecting a woman to cruelty by her husband or relatives, causing mental or physical torture to meet unlawful dowry demands.',
+    description: 'Cruelty to a woman by her husband or his relatives: conduct likely to drive her to suicide or cause grave injury, or harassment to meet unlawful demands for property such as dowry.',
     bailable: 'Non-Bailable',
     cognizable: 'Cognizable',
     triableBy: 'Magistrate of the First Class',
     punishment: 'Imprisonment for a term which may extend to 3 years, and shall also be liable to fine.',
-    strategy: 'Under 498A, file immediate anticipatory bail (under CrPC Section 438) and present direct proof of separate residence (rent bills, water bills) or bank statements proving zero dowry transactions.'
+    strategy: 'Under 498A, consider anticipatory bail (Section 482 BNSS, earlier Section 438 CrPC) and present direct proof of separate residence (rent bills, water bills) or bank statements proving zero dowry transactions.'
   },
   {
     section: 'Section 302',
+    bns: '103(1)',
     title: 'Punishment for Murder',
     category: 'Body',
     description: 'Committing culpable homicide amounting to murder with clear intent to cause death or bodily injury likely to cause death.',
@@ -50,10 +55,11 @@ const IPC_DATABASE: IPCSection[] = [
   },
   {
     section: 'Section 379',
+    bns: '303(2)',
     title: 'Punishment for Theft',
     category: 'Property',
     description: 'Dishonestly taking any moveable property out of the possession of any person without that person\'s consent.',
-    bailable: 'Bailable',
+    bailable: 'Non-Bailable',
     cognizable: 'Cognizable',
     triableBy: 'Any Magistrate',
     punishment: 'Imprisonment of either description for a term which may extend to 3 years, or with fine, or with both.',
@@ -61,6 +67,7 @@ const IPC_DATABASE: IPCSection[] = [
   },
   {
     section: 'Section 406',
+    bns: '316(2)',
     title: 'Punishment for Criminal Breach of Trust',
     category: 'Trust',
     description: 'Dishonestly misappropriating or converting to one\'s own use property entrusted, or violating any legal direction of trust.',
@@ -72,6 +79,7 @@ const IPC_DATABASE: IPCSection[] = [
   },
   {
     section: 'Section 506',
+    bns: '351(2) and 351(3)',
     title: 'Punishment for Criminal Intimidation',
     category: 'General',
     description: 'Threatening another with injury to their person, reputation, or property, with intent to cause alarm or force them to act against their will.',
@@ -98,6 +106,7 @@ export default function IPC1860Page() {
   const filteredDatabase = IPC_DATABASE.filter(item => {
     const matchesSearch = item.section.toLowerCase().includes(searchTerm.toLowerCase()) ||
                           item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          item.bns.includes(searchTerm) ||
                           item.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
     return matchesSearch && matchesCategory;
@@ -112,22 +121,14 @@ export default function IPC1860Page() {
   };
 
   return (
-    <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 animate-fade-in">
+    <div className="bg-[#FCFAF6] min-h-screen">
+      <PageHeader
+        label="Law library"
+        title="IPC to BNS guide"
+        intro="Common IPC sections with their new Bharatiya Nyaya Sanhita (BNS) numbers, punishment and bail position."
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12 animate-fade-in">
         
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#826639] font-sans font-semibold">
-            Interactive Law Library
-          </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 font-bold tracking-tight">
-            Indian Penal Code, 1860
-          </h1>
-          <p className="text-sm text-slate-500 font-sans max-w-lg mx-auto font-light leading-relaxed">
-            Quick penal lookup tool designed to help clients understand bailability, court jurisdictions, and immediate defense actions.
-          </p>
-          <div className="w-16 h-1 bg-[#b5945b] mx-auto rounded-full" />
-        </div>
 
         <p role="note" className="bg-amber-50 border border-amber-200 text-amber-900 text-sm rounded-2xl px-5 py-4">
           <strong>Please note:</strong> the Bharatiya Nyaya Sanhita, 2023 replaced the IPC from 1 July 2024. The IPC sections below apply to offences committed before that date.
@@ -136,7 +137,7 @@ export default function IPC1860Page() {
         {/* Search & Filter Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-white border border-slate-150 p-4 rounded-3xl shadow-sm">
           <div className="md:col-span-4 relative">
-            <Search className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4.5 h-4.5 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               aria-label="Search IPC sections"
@@ -152,13 +153,13 @@ export default function IPC1860Page() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-medium uppercase tracking-wider transition-all border ${
+                className={`cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border ${
                   selectedCategory === cat
                     ? 'bg-slate-900 border-slate-900 text-white shadow-sm'
                     : 'bg-slate-50 border-slate-150 text-slate-650 hover:border-[#b5945b]'
                 }`}
               >
-                {cat === 'all' ? 'All Sections' : `${cat} Offenses`}
+                {cat === 'all' ? 'All sections' : cat}
               </button>
             ))}
           </div>
@@ -169,8 +170,8 @@ export default function IPC1860Page() {
           
           {/* Left Column: Sections List */}
           <div className="lg:col-span-5 bg-white border border-slate-150 rounded-3xl p-5 shadow-sm space-y-3.5 max-h-[580px] overflow-y-auto">
-            <span className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase px-1">
-              FOUND {filteredDatabase.length} REGISTRY ARTICLES
+            <span className="text-xs font-bold text-slate-500 px-1">
+              {filteredDatabase.length} {filteredDatabase.length === 1 ? 'section' : 'sections'} found
             </span>
 
             {filteredDatabase.length === 0 ? (
@@ -189,11 +190,11 @@ export default function IPC1860Page() {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#826639] bg-[#FAF8F5] border border-[#b5945b]/20 px-2 py-0.5 rounded">
+                        <span className="text-xs font-bold text-[#826639] bg-[#FAF8F5] border border-[#b5945b]/20 px-2 py-0.5 rounded">
                           {item.section}
                         </span>
                         
-                        <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-full font-semibold ${
+                        <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
                           item.bailable === 'Bailable' ? 'bg-emerald-50 text-emerald-650 border border-emerald-200' : 'bg-red-50 text-red-650 border border-red-200'
                         }`}>
                           {item.bailable}
@@ -221,8 +222,8 @@ export default function IPC1860Page() {
                     <Scale className="w-5.5 h-5.5" />
                   </div>
                   <div className="space-y-0.5">
-                    <span className="text-[10px] font-mono tracking-widest text-[#826639] font-bold block uppercase">
-                      INDIAN PENAL CODE, 1860 STATUTORY MEMORANDUM
+                    <span className="text-xs text-[#826639] font-bold block ">
+                      Now BNS Section {activeSection.bns}
                     </span>
                     <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900">
                       {activeSection.section}: {activeSection.title}
@@ -233,58 +234,58 @@ export default function IPC1860Page() {
                 {/* Status Badges Row */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="bg-slate-50 border border-slate-150 p-2.5 rounded-xl text-center space-y-0.5">
-                    <span className="text-[9px] font-mono text-slate-400 font-bold uppercase block">BAIL STATUS</span>
-                    <span className={`text-xs font-mono font-bold uppercase ${
+                    <span className="text-xs text-slate-500 font-bold block">Bail</span>
+                    <span className={`text-xs font-bold ${
                       activeSection.bailable === 'Bailable' ? 'text-emerald-600' : 'text-red-500'
                     }`}>{activeSection.bailable}</span>
                   </div>
 
                   <div className="bg-slate-50 border border-slate-150 p-2.5 rounded-xl text-center space-y-0.5">
-                    <span className="text-[9px] font-mono text-slate-400 font-bold uppercase block">POLICE POWER</span>
-                    <span className="text-xs font-mono font-bold uppercase text-slate-700">{activeSection.cognizable}</span>
+                    <span className="text-xs text-slate-500 font-bold block">Police power</span>
+                    <span className="text-xs font-bold text-slate-700">{activeSection.cognizable}</span>
                   </div>
 
                   <div className="bg-slate-50 border border-slate-150 p-2.5 rounded-xl col-span-2 text-center space-y-0.5">
-                    <span className="text-[9px] font-mono text-slate-400 font-bold uppercase block">TRIAL FORUM</span>
+                    <span className="text-xs text-slate-500 font-bold block">Tried by</span>
                     <span className="text-xs font-sans font-bold text-slate-800 line-clamp-1">{activeSection.triableBy}</span>
                   </div>
                 </div>
 
                 {/* Statutory Definition */}
                 <div className="space-y-2">
-                  <h4 className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase">STATUTORY GENERAL DEFINITION</h4>
-                  <p className="text-sm text-slate-650 leading-relaxed sm:leading-loose font-serif italic font-normal tracking-wide">
+                  <h4 className="text-xs font-bold text-slate-500 ">What it means</h4>
+                  <p className="text-sm text-slate-650 leading-relaxed sm:leading-relaxed font-serif italic font-normal tracking-wide">
                     "{activeSection.description}"
                   </p>
                 </div>
 
                 {/* Sentence / Punishment */}
                 <div className="space-y-2 bg-[#FAF8F5]/80 p-4.5 rounded-2xl border border-[#b5945b]/10">
-                  <h4 className="text-[10px] font-mono font-bold tracking-wider text-[#826639] uppercase flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#826639] flex items-center gap-1.5">
                     <ShieldAlert className="w-3.5 h-3.5 text-[#826639]" />
-                    PENAL SENTENCING RANGE
+                    Punishment under the IPC
                   </h4>
-                  <p className="text-sm text-slate-700 font-sans leading-relaxed sm:leading-loose tracking-wide">
+                  <p className="text-sm text-slate-700 font-sans leading-relaxed sm:leading-relaxed tracking-wide">
                     {activeSection.punishment}
                   </p>
                 </div>
 
                 {/* Defense / Complaint Strategy */}
                 <div className="space-y-2">
-                  <h4 className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    EXPERT DEFENSE TRIAL OUTLOOK
+                    Points an advocate looks at
                   </h4>
-                  <p className="text-sm text-slate-650 font-sans leading-relaxed sm:leading-loose font-normal tracking-wide">
+                  <p className="text-sm text-slate-650 font-sans leading-relaxed sm:leading-relaxed font-normal tracking-wide">
                     {activeSection.strategy}
                   </p>
                 </div>
 
                 {/* Quick actions row */}
                 <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4">
-                  <span className="text-[10.5px] font-sans text-slate-400 flex items-center gap-1.5">
+                  <span className="text-[11px] font-sans text-slate-500 flex items-center gap-1.5">
                     <HelpCircle className="w-4 h-4 text-[#826639]" />
-                    Accused or looking to file? Consult our criminal attorneys.
+                    Questions about a case? Speak to an advocate.
                   </span>
 
                   <div className="flex gap-2 w-full sm:w-auto">
@@ -298,9 +299,9 @@ export default function IPC1860Page() {
                     
                     <button
                       onClick={() => openPopup('whatsapp', activeSection.section)}
-                      className="cursor-pointer bg-[#00A86B] hover:bg-[#00965E] text-white rounded-xl py-2 px-3 text-[11px] font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto shadow-sm"
+                      className="cursor-pointer bg-[#2F6B55] hover:bg-[#265745] text-white rounded-xl py-2 px-3 text-[11px] font-bold flex items-center justify-center gap-1.5 w-full sm:w-auto shadow-sm"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 fill-white text-[#00A86B]" style={{ stroke: '#00A86B' }} />
+                      <MessageCircle className="w-3.5 h-3.5 " />
                       <span>WhatsApp Brief</span>
                     </button>
                   </div>
@@ -310,7 +311,7 @@ export default function IPC1860Page() {
             ) : (
               <div className="bg-white border border-slate-150 rounded-3xl p-10 text-center shadow-sm">
                 <Scale className="w-12 h-12 text-[#826639] mx-auto opacity-30 mb-3 animate-spin" />
-                <p className="text-sm text-slate-400 font-sans">Select any IPC statutory section on the left registry panel to inspect bail parameters, sentences, and defenses.</p>
+                <p className="text-sm text-slate-500 font-sans">Choose a section from the list to see its details.</p>
               </div>
             )}
           </div>

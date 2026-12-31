@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+const DEFAULT_IMAGE = 'https://lexclaws.com/share.jpg';
+
 function upsertMeta(selector: string, attribute: 'name' | 'property', key: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
   if (!element) {
@@ -25,8 +27,7 @@ export function useSeo({ title, description, image, structuredData }: {
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', pageType);
-    if (image) upsertMeta('meta[property="og:image"]', 'property', 'og:image', image);
-    else document.head.querySelector('meta[property="og:image"]')?.remove();
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', image || DEFAULT_IMAGE);
 
     let schema = document.head.querySelector<HTMLScriptElement>('script[data-lexclaws-schema]');
     if (schemaJson) {

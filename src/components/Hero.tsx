@@ -1,197 +1,101 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ChevronRight, ArrowRight, Gavel, Scale, ShieldCheck } from 'lucide-react';
+import { ArrowDown, FileText, Lock, MessageCircle, Phone, Wallet } from 'lucide-react';
 import { BRAND_INFO } from '../data';
+import { PROBLEMS } from '../problems';
+import CourtBackdrop from './CourtBackdrop';
 
-interface HeroProps {
-  onScrollToSection?: (sectionId: string) => void;
-}
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
-export default function Hero({ onScrollToSection }: HeroProps) {
-  const handleNav = (id: string) => {
-    if (onScrollToSection) {
-      onScrollToSection(id);
-    } else {
-      window.location.hash = `#/${id}`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+const ASSURANCES = [
+  { icon: Lock, text: 'Your matter stays private' },
+  { icon: Wallet, text: 'Fees told before work starts' },
+  { icon: FileText, text: 'Explained in Hindi or English' },
+];
 
-  const stats = [
-    { label: 'Cases Consulted', value: '1,500+' },
-    { label: 'Client Satisfaction', value: '98%' },
-    { label: 'Advocate Net', value: '50-100' },
-    { label: 'Hours Resolved', value: '24/7' },
-  ];
-
+export default function Hero({ onChooseProblem }: { onChooseProblem: (id: string) => void }) {
   return (
-    <section
-      id="hero"
-      className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-[#FCFAF6] overflow-hidden border-b border-[#b5945b]/10"
-    >
-      {/* Decorative Elegant Background Gradients / Rings */}
-      <div className="absolute inset-0 pointer-events-none opacity-50">
-        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#F5F1E6] rounded-full blur-3xl -mr-64 opacity-60" />
-        <div className="absolute -bottom-10 left-10 w-[350px] h-[350px] bg-[#b5945b]/5 rounded-full blur-2xl" />
+    <section id="hero" className="relative overflow-hidden bg-[#12151d] text-white pt-34 sm:pt-42">
+      <div className="relative">
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.4, ease: 'easeOut' }}
+          className="absolute inset-x-0 bottom-0 -top-8 pointer-events-none"
+        >
+          <CourtBackdrop className="absolute bottom-0 h-[46%] lg:h-full -right-40 sm:-right-24 xl:-right-10 2xl:right-24 w-auto max-w-none opacity-20 lg:opacity-40 xl:opacity-100" />
+          <div className="hidden lg:block absolute inset-y-0 left-0 w-[68%] bg-gradient-to-r from-[#12151d] from-60% to-transparent" />
+        </motion.div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl pb-10 sm:pb-14">
+          <motion.p {...rise(0)} className="flex items-center gap-3 text-sm font-semibold text-[#d3bf97]">
+            <span aria-hidden="true" className="w-8 h-px bg-current" />
+            Advocates at Tis Hazari Courts, Delhi
+          </motion.p>
+          <motion.h1 {...rise(0.08)} className="mt-5 font-serif font-bold text-[2.1rem] sm:text-5xl xl:text-6xl leading-[1.1] tracking-tight">
+            Facing a legal problem?<br />
+            <span className="text-[#d3bf97]">You are not alone.</span>
+          </motion.h1>
+          <motion.p {...rise(0.16)} className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-200">
+            A frozen account, a police notice, a fight at home or money that will not come back. Tell us what happened. An advocate will read your papers, explain where you stand and show you the way forward.
+          </motion.p>
+          <motion.div {...rise(0.24)} className="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href={BRAND_INFO.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#d3bf97] hover:bg-[#e2d2b0] text-[#12151d] px-7 py-4 text-base font-semibold transition-colors active:scale-[0.98]"
+            >
+              <MessageCircle aria-hidden="true" className="w-5 h-5" />
+              Tell us your problem
+            </a>
+            <a
+              href={`tel:${BRAND_INFO.phone}`}
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/30 bg-[#12151d]/60 hover:border-[#d3bf97] hover:text-[#d3bf97] px-7 py-4 text-base font-semibold transition-colors"
+            >
+              <Phone aria-hidden="true" className="w-5 h-5" />
+              {BRAND_INFO.phone}
+            </a>
+          </motion.div>
+          <motion.ul {...rise(0.32)} className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-x-7 gap-y-3 text-sm text-slate-200">
+            {ASSURANCES.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2">
+                <Icon aria-hidden="true" className="w-4 h-4 text-[#d3bf97] shrink-0" />
+                {text}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+      </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Hero Left Info */}
-          <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
-            {/* Tagline Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5F1E6] border border-[#b5945b]/20 shadow-sm"
-            >
-              <Scale className="w-3.5 h-3.5 text-[#826639]" />
-              <span className="text-[11px] font-sans font-semibold text-[#826639] uppercase tracking-widest">
-                {BRAND_INFO.tagline}
-              </span>
-            </motion.div>
-
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="font-serif text-4xl sm:text-5xl md:text-6xl text-slate-950 tracking-tight leading-[1.1] font-bold"
-            >
-              All In One <br />
-              <span className="text-[#826639] italic relative inline-block">
-                Legal Solutions
-                <span className="absolute left-0 bottom-1 w-full h-[3px] bg-[#b5945b]/20 rounded-full" />
-              </span>{' '}
-              For Every Need.
-            </motion.h1>
-
-            {/* Support Paragraph */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-base sm:text-lg text-slate-650 max-w-2xl mx-auto lg:mx-0 font-sans leading-relaxed font-light"
-            >
-              Simplifying complex legal problems with trust and clarity. Get premium assistance from experienced advocates across <strong className="text-slate-900 font-semibold">criminal defence, corporate compliance, domestic arrangements, trademark filing, and high-tech cyber laws.</strong>
-            </motion.p>
-
-            {/* Action buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
-            >
+      <motion.div {...rise(0.4)} className="hidden md:block relative border-t border-white/15 bg-[#0c0e14]/90 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:flex items-center gap-5">
+          <p className="flex items-center gap-2 shrink-0 text-sm font-semibold text-[#d3bf97]">
+            Choose your problem
+            <ArrowDown aria-hidden="true" className="w-4 h-4" />
+          </p>
+          <div className="mt-3 lg:mt-0 flex flex-wrap gap-2">
+            {PROBLEMS.slice(0, 6).map(({ id, icon: Icon, short }) => (
               <button
-                onClick={() => handleNav('contact')}
-                className="w-full sm:w-auto cursor-pointer bg-slate-900 hover:bg-[#826639] text-white font-sans font-semibold uppercase tracking-wider text-xs py-4 px-8 rounded shadow-md transition-all duration-300 flex items-center justify-center gap-2 group border border-transparent hover:border-[#b5945b]/20"
+                key={id}
+                type="button"
+                onClick={() => onChooseProblem(id)}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-2.5 text-sm text-white hover:border-[#d3bf97] hover:text-[#d3bf97] transition-colors"
               >
-                <span>Book Legal Consultation</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <Icon aria-hidden="true" className="w-4 h-4 text-[#d3bf97]" />
+                {short}
               </button>
-              <button
-                onClick={() => handleNav('services')}
-                className="w-full sm:w-auto cursor-pointer border border-slate-300 hover:border-slate-800 text-slate-800 font-sans font-semibold uppercase tracking-wider text-xs py-4 px-8 rounded transition-all duration-300 bg-transparent flex items-center justify-center gap-1.5"
-              >
-                <span>Explore Services</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </motion.div>
-
-            {/* Quick Guarantees */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-600 font-sans font-medium"
-            >
-              <div className="flex items-center gap-1.5">
-                <Gavel className="w-3.5 h-3.5 text-[#826639]" />
-                <span>Pan-India Counsel Net</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#826639]" />
-                <span>100% Confidential Guarantee</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Active Advisor Support</span>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Hero Right Decorative Callout Illustration */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="lg:col-span-5 relative"
-          >
-            <div className="relative mx-auto max-w-[420px] lg:max-w-none bg-white p-6 sm:p-8 rounded-2xl border border-[#b5945b]/15 shadow-xl gold-border-glow">
-              <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 bg-[#826639] text-white font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded">
-                EST. {BRAND_INFO.founded}
-              </div>
-
-              {/* Legal Pillar Illustration */}
-              <div className="border border-slate-100 rounded-xl bg-slate-50 p-6 flex flex-col justify-between h-72">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#826639]" />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">LEX CLAWS CODE OF CONDUCT</span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold text-slate-900 leading-tight">
-                    "Bridging the structural gap between the citizen and justice."
-                  </h3>
-                  <p className="text-xs text-slate-500 font-sans leading-relaxed">
-                    Accessible, understandable advocacy for criminal cases, family support, enterprise protection, and cyber defenses. No technical jargon, just results.
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-serif font-semibold text-slate-900 italic">
-                  <span>Advocate Vivek Jha</span>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#826639] not-italic">New Delhi</span>
-                </div>
-              </div>
-
-              {/* Dynamic Interactive Accent Card inside Hero Right */}
-              <div className="absolute -bottom-6 -left-6 bg-white border border-[#b5945b]/20 hover:border-[#b5945b]/40 rounded-xl p-4 shadow-lg hidden sm:flex items-center gap-3.5 transition-all">
-                <div className="w-10 h-10 rounded-full bg-[#F5F1E6] flex items-center justify-center">
-                  <Scale className="w-5 h-5 text-[#826639]" />
-                </div>
-                <div>
-                  <div className="font-serif font-bold text-sm text-slate-900">Immediate Consultation</div>
-                  <div className="text-[10px] text-[#826639] uppercase tracking-wider font-sans font-medium">Click Contact options below</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Stats strip */}
-        <div className="mt-16 sm:mt-24 pt-8 border-t border-slate-200">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="text-center md:text-left space-y-1"
-              >
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                  <span className="text-[#826639]">{stat.value}</span>
-                </div>
-                <div className="text-xs text-slate-500 font-sans uppercase tracking-wider font-medium">
-                  {stat.label}
-                </div>
-              </motion.div>
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

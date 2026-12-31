@@ -39,12 +39,12 @@ export const SERVICES_DATA: RichService[] = [
       'Exclusive rights to use the mark',
       'Builds brand identity and goodwill',
       'Asset for licensing/franchising',
-      'Helps in legal remedies u/s 9 & 11'
+      'Right to sue for infringement (Section 29)'
     ],
     icon: 'Award',
     category: 'cyber-ip',
     badge: 'Trademark',
-    tagline: 'Safeguard your brand identity and secure exclusive rights.',
+    tagline: 'Protect your brand name and logo.',
     sections: [
       {
         type: 'text',
@@ -94,10 +94,10 @@ export const SERVICES_DATA: RichService[] = [
         title: 'Trademark Registration Process in India',
         content: [
           '1. Trademark Search (Optional but Recommended) — Search on the IP India Trademark Public Search to ensure the mark is unique.',
-          '2. Filing the Trademark Application — Form TM-A filed online or offline with Trademark Registry. Fee is ₹4,500 (individual/startup/small enterprise) or ₹9,000 (others).',
+          '2. Filing the Trademark Application — File Form TM-A with the Trade Marks Registry. The online fee per class is ₹4,500 (individual, startup or small enterprise) or ₹9,000 (others).',
           '3. Allotment of Application Number — Instantly generated upon filing; can be tracked via IP India portal.',
           '4. Vienna Codification — Applicable to logo/device marks. Categorizes marks based on international classification.',
-          '5. Examination Report (Within 3–6 Months) — Issued by Trademark Examiner. May raise objections under Section 9 or 11.'
+          '5. Examination Report — Issued by Trademark Examiner. May raise objections under Section 9 or 11.'
         ]
       },
       {
@@ -145,7 +145,7 @@ export const SERVICES_DATA: RichService[] = [
         tableData: {
           headers: ['Step', 'Time Taken'],
           rows: [
-            ['Filing to Examination', '1–2 months'],
+            ['Filing to Examination', 'Often 1–6 months'],
             ['Reply to Objection', '1 month'],
             ['Hearing', '2–6 months'],
             ['Journal Publication', '4 months'],
@@ -159,7 +159,7 @@ export const SERVICES_DATA: RichService[] = [
         content: [
           'Always perform a thorough trademark search and avoid generic/descriptive names.',
           'Select the correct class based on NICE Classification.',
-          'Can I use ™ before registration? — Yes, as soon as the application is filed.',
+          'Can I use ™ before registration? — Yes. It shows you claim the mark; it does not mean the mark is registered.',
           'When can I use ®? — Only after registration is granted.',
           'Is trademark valid outside India? — No, requires separate filing or Madrid Protocol application.',
           'What happens if opposed? — Defend it through the opposition process.'
@@ -180,7 +180,7 @@ export const SERVICES_DATA: RichService[] = [
     icon: 'FileCode',
     category: 'cyber-ip',
     badge: 'Copyright',
-    tagline: 'Protect your original creative expressions and software codes.',
+    tagline: 'Protect your writing, music, art, film or software.',
     sections: [
       {
         type: 'text',
@@ -234,15 +234,14 @@ export const SERVICES_DATA: RichService[] = [
       },
       {
         type: 'table',
-        title: 'Government Fees (2025)',
+        title: 'Government Fees (per work)',
         tableData: {
           headers: ['Work Type', 'Fee'],
           rows: [
-            ['Literary, Artistic, Software', '₹500'],
+            ['Literary, dramatic, musical or artistic work (including software)', '₹500'],
             ['Cinematographic films', '₹5,000'],
             ['Sound recordings', '₹2,000'],
-            ['Work published by a company', '₹2,000'],
-            ['Dramatic/Musical work', '₹2,000']
+            ['Literary or artistic work used on goods or services', '₹2,000']
           ]
         }
       },
@@ -255,7 +254,7 @@ export const SERVICES_DATA: RichService[] = [
         type: 'list',
         title: 'Important Notes & Tips',
         content: [
-          'Copyright does not protect titles, slogans, or logos (apply for trademark instead).',
+          'Copyright does not protect names, titles or slogans; use a trademark for these. A logo can have both copyright and trademark protection.',
           'Registration is optional but recommended as legal evidence.',
           'International protection via Berne Convention.',
           'Tips: Retain proof of creation, check for plagiarism before applying, and register each version if significantly updated.'
@@ -285,7 +284,7 @@ export const SERVICES_DATA: RichService[] = [
     icon: 'Cpu',
     category: 'cyber-ip',
     badge: 'Patent',
-    tagline: 'Secure exclusive 20-year rights for your novel inventions.',
+    tagline: 'Protect a new invention for up to 20 years.',
     sections: [
       {
         type: 'text',
@@ -369,12 +368,12 @@ export const SERVICES_DATA: RichService[] = [
           '2. Draft Specification — Draft provisional or complete with claims, abstract, and diagrams.',
           '3. File Application — File online via ipindia.gov.in or physically.',
           '4. Publication — Automatically after 18 months or early via Form 9.',
-          '5. Request for Examination — File Form 18 within 48 months (Form 18A for expedited).',
+          '5. Request for Examination — File Form 18 within 31 months of the priority or filing date, whichever is earlier (48 months for applications filed before 15 March 2024). Use Form 18A for expedited examination.',
           '6. Examination by Controller — Examiner issues First Examination Report (FER).',
           '7. Reply to FER — Respond within 6 months (extendable by 3 months).',
           '8. Hearing (if required) — Attend hearing and make representations.',
           '9. Grant of Patent — Certificate issued and published in Journal.',
-          '10. Post-Grant Compliance — Annual renewal from 3rd year, file Form 27 annually.'
+          '10. Post-Grant Compliance — Annual renewal from 3rd year, file Form 27 once every three financial years.'
         ]
       },
       {
@@ -386,20 +385,19 @@ export const SERVICES_DATA: RichService[] = [
             ['Pre-grant Opposition', 'After publication, before grant (by any third party)'],
             ['Post-grant Opposition', 'Within 12 months after grant (by any interested party)'],
             ['Publication', '18 months from filing'],
-            ['RFE Deadline (Form 18)', 'Within 48 months'],
+            ['RFE Deadline (Form 18)', 'Within 31 months (48 months if filed before 15 March 2024)'],
             ['FER Response', '6 months (extendable by 3)']
           ]
         }
       },
       {
         type: 'table',
-        title: 'Patent Fees (As per 2021 Amendment)',
+        title: 'Patent Fees (online filing)',
         tableData: {
           headers: ['Entity Type', 'Filing Fee', 'Examination Fee', 'Renewal Fee (Annual)'],
           rows: [
-            ['Individual/Startup', '₹1,600', '₹4,000', '₹800–₹2,400/year'],
-            ['Small Entity', '₹4,000', '₹10,000', '₹2,000–₹6,000/year'],
-            ['Large Entity', '₹8,000', '₹20,000', '₹4,000–₹12,000/year']
+            ['Individual, startup, small entity or educational institution', '₹1,600', '₹4,000', '₹800–₹8,000'],
+            ['All others', '₹8,000', '₹20,000', '₹4,000–₹40,000']
           ]
         }
       },
@@ -427,7 +425,7 @@ export const SERVICES_DATA: RichService[] = [
     icon: 'FileText',
     category: 'corporate',
     badge: 'Secretarial',
-    tagline: 'Ensure complete legal, statutory, and regulatory compliances.',
+    tagline: 'ROC filings, board records and yearly company compliance.',
     sections: [
       {
         type: 'text',
@@ -472,12 +470,12 @@ export const SERVICES_DATA: RichService[] = [
         tableData: {
           headers: ['Due Date', 'Compliance', 'Form'],
           rows: [
-            ['30 April', 'Commencement of business (if applicable)', 'INC-20A'],
-            ['30 June', 'MSME Return (Half-yearly)', 'MSME-1'],
-            ['30 September', 'DIR-3 KYC for Directors', 'DIR-3'],
-            ['30 October', 'Filing of Financials', 'AOC-4'],
-            ['30 November', 'Annual Return', 'MGT-7'],
-            ['31 December', 'MSME Return (Half-yearly)', 'MSME-1']
+            ['Within 180 days of incorporation', 'Commencement of business', 'INC-20A'],
+            ['30 April', 'MSME return for October to March', 'MSME-1'],
+            ['30 June, once every three years', 'KYC of directors', 'DIR-3 KYC'],
+            ['Within 30 days of the AGM', 'Financial statements', 'AOC-4'],
+            ['Within 60 days of the AGM', 'Annual return', 'MGT-7 / MGT-7A'],
+            ['31 October', 'MSME return for April to September', 'MSME-1']
           ]
         }
       },
@@ -504,20 +502,20 @@ export const SERVICES_DATA: RichService[] = [
     icon: 'Coins',
     category: 'corporate',
     badge: 'Direct Tax',
-    tagline: 'Expert filing, compliance, and strategic tax planning.',
+    tagline: 'Income tax returns, TDS and replies to tax notices.',
     sections: [
       {
         type: 'text',
         title: 'What are Direct Taxes?',
-        content: 'Direct taxes are those that are directly paid to the government by individuals, firms, or organizations on whom it is imposed. It cannot be shifted to others. The most common types are Income Tax, Corporate Tax, and Capital Gains Tax.'
+        content: 'Direct taxes are those that are directly paid to the government by individuals, firms, or organizations on whom it is imposed. It cannot be shifted to others. The most common types are Income Tax, Corporate Tax, and Capital Gains Tax. The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. Section and form numbers on this page are from the 1961 Act, which still applies to earlier years.'
       },
       {
         type: 'list',
         title: 'Types of Direct Taxes in India',
         content: [
           '1. Income Tax — Paid by individuals, HUFs, AOPs, BOIs, etc. based on annual income slabs.',
-          '2. Corporate Tax — Paid by companies on net profit (domestic: 22%/25%, foreign: 40%).',
-          '3. Minimum Alternate Tax (MAT) — Ensures zero-tax companies pay 15% on book profit.',
+          '2. Corporate Tax — Paid by companies on net profit (the rate depends on the type of company and the regime it chooses).',
+          '3. Minimum Alternate Tax (MAT) — A minimum tax on book profit for certain companies.',
           '4. Capital Gains Tax — On profits from sale of land, shares, gold, etc. (Short & Long-term).',
           '5. Securities Transaction Tax (STT) — Tax on trading in registered securities.'
         ]
@@ -547,9 +545,10 @@ export const SERVICES_DATA: RichService[] = [
         tableData: {
           headers: ['Compliance / Form', 'Due Date / Purpose'],
           rows: [
-            ['ITR Filing (Individuals)', '31st July of Assessment Year'],
-            ['ITR Filing (Audit Cases)', '31st October of Assessment Year'],
-            ['TDS Payment', '7th of next month'],
+            ['ITR-1 and ITR-2 (salary, no business income)', '31 July'],
+            ['ITR-3 and ITR-4 (business, no audit)', '31 August'],
+            ['ITR (audit cases)', '31 October'],
+            ['TDS Payment', '7th of next month (30 April for March)'],
             ['TDS Return Filing', 'Quarterly (31st July, 31st Oct, 31st Jan, 31st May)'],
             ['Advance Tax Installments', '15th June, 15th Sept, 15th Dec, 15th March'],
             ['Form 16 / 16A', 'TDS certificates from employers/deductors'],
@@ -585,7 +584,7 @@ export const SERVICES_DATA: RichService[] = [
     icon: 'FileCheck',
     category: 'corporate',
     badge: 'GST',
-    tagline: 'Comprehensive, end-to-end GST return filing and registry.',
+    tagline: 'GST registration, returns and replies to notices.',
     sections: [
       {
         type: 'text',
@@ -600,9 +599,9 @@ export const SERVICES_DATA: RichService[] = [
           rows: [
             ['Turnover for Goods (Normal States)', 'Above ₹40 Lakhs'],
             ['Turnover for Services', 'Above ₹20 Lakhs'],
-            ['Turnover for Goods/Services (Special States)', 'Above ₹10 Lakhs'],
-            ['Interstate Supply (Goods/Services)', 'Mandatory regardless of turnover'],
-            ['E-commerce Sellers (Amazon, Flipkart)', 'Mandatory'],
+            ['Special category states', 'Lower limits, from ₹10 Lakhs; varies by state'],
+            ['Interstate supply', 'Goods: mandatory in most cases. Services: usual turnover limit applies'],
+            ['E-commerce Sellers (Amazon, Flipkart)', 'Usually mandatory; some small sellers are exempt'],
             ['Casual / Non-resident taxable persons', 'Mandatory'],
             ['Input Service Distributor (ISD)', 'Mandatory'],
             ['Reverse Charge Mechanism (RCM)', 'Mandatory']
@@ -636,8 +635,8 @@ export const SERVICES_DATA: RichService[] = [
         tableData: {
           headers: ['Form', 'Purpose', 'Frequency'],
           rows: [
-            ['GSTR-1', 'Outward Supplies', 'Monthly'],
-            ['GSTR-3B', 'Summary Return', 'Monthly'],
+            ['GSTR-1', 'Outward Supplies', 'Monthly or quarterly'],
+            ['GSTR-3B', 'Summary Return', 'Monthly or quarterly'],
             ['GSTR-4', 'For Composition Dealers', 'Annually'],
             ['GSTR-9', 'Annual Return', 'Annually'],
             ['GSTR-9C', 'Reconciliation Statement', 'Annually (turnover > ₹5 Cr)']
@@ -672,7 +671,7 @@ export const SERVICES_DATA: RichService[] = [
     icon: 'BookOpen',
     category: 'corporate',
     badge: 'Bookkeeping',
-    tagline: 'Establish robust financial foundations with daily computerized tracking.',
+    tagline: 'Day-to-day books of account for your business.',
     sections: [
       {
         type: 'text',
@@ -725,13 +724,13 @@ export const SERVICES_DATA: RichService[] = [
     detailedPoints: [
       'PF & ESI Registration & Returns',
       'Shop & Establishment Registration',
-      'MSME or Udyog Aadhaar registration',
+      'Udyam (MSME) registration',
       'Import Export Code (IEC) & FSSAI licenses'
     ],
     icon: 'FileCheck',
-    category: 'cyber-ip',
+    category: 'corporate',
     badge: 'Registrations',
-    tagline: 'Hassle-free statutory registrations and compliance.',
+    tagline: 'Business registrations and the filings that follow.',
     sections: [
       {
         type: 'list',
@@ -739,7 +738,7 @@ export const SERVICES_DATA: RichService[] = [
         content: [
           'Provident Fund (PF) & Employee State Insurance (ESI) Registration — Complete registration, return filing, representation before the Labour Commissioner, PF withdrawals, and compliance of Bonus, Gratuity, and labour laws.',
           'Shop & Establishment Registration — New applications, renewals, or filing of changes in Address/Name.',
-          'MSME or Udyog Aadhaar Registration — Fast government registration to secure credit benefits.',
+          'Udyam (MSME) Registration — Fast government registration to secure credit benefits.',
           'Import Export Code (IEC) — Secured from DGFT for import-export business.',
           'Start-up Registration — Formulating Startup India profiles for tax benefits.',
           'FSSAI Registration/License — Standard food license, renewals, or modifications.',
@@ -756,13 +755,13 @@ export const SERVICES_DATA: RichService[] = [
     detailedPoints: [
       'Evaluation of wrong physical/e-challans',
       'Representation in court for traffic summons',
-      'Bails & quashing of transport penalties',
+      'Help with contesting penalties',
       'Liaison for vehicle blacklists & impounds'
     ],
     icon: 'Car',
     category: 'litigation',
     badge: 'Challan',
-    tagline: 'Expert resolution of traffic summons and e-challans.',
+    tagline: 'Help with e-challans and traffic court summons.',
     sections: [
       {
         type: 'text',
@@ -771,19 +770,20 @@ export const SERVICES_DATA: RichService[] = [
       },
       {
         type: 'table',
-        title: 'Common Traffic Violations & Fines (MV Act 2019)',
+        title: 'Common Traffic Fines (your state may set different amounts)',
         tableData: {
           headers: ['Violation', 'Fine Amount'],
           rows: [
             ['Driving without a license', '₹5,000'],
             ['Drunk driving', '₹10,000 + Jail up to 6 months'],
             ['Overspeeding', '₹1,000–₹2,000 (LMV), ₹2,000–₹4,000 (HMV)'],
-            ['Red light jumping', '₹1,000'],
+            ['Red light jumping', '₹1,000–₹5,000'],
             ['Not wearing helmet/seatbelt', '₹1,000'],
-            ['Using phone while driving', '₹5,000'],
+            ['Using phone while driving', '₹1,000–₹5,000'],
             ['Driving without insurance', '₹2,000'],
-            ['Dangerous driving', '₹5,000–₹10,000 + License seizure'],
-            ['Overloading (passengers/goods)', '₹2,000 + ₹1,000 per extra passenger'],
+            ['Dangerous driving', '₹1,000–₹5,000; up to ₹10,000 if repeated'],
+            ['Overloading goods', '₹20,000 + ₹2,000 per extra tonne'],
+            ['Extra passengers', '₹200 per extra passenger'],
             ['Not giving way to emergency vehicles', '₹10,000']
           ]
         }
@@ -792,7 +792,7 @@ export const SERVICES_DATA: RichService[] = [
         type: 'list',
         title: 'Legal Consequences & Timelines',
         content: [
-          'Challans must usually be paid within 60 days.',
+          'For challans issued from late January 2026, you have 45 days to pay or contest. If you do nothing, the challan is treated as accepted.',
           'If left unpaid, it results in: Court summons, License suspension, Vehicle impounding, Higher penalties or jail, or Blacklisting of the vehicle on the RTO network.'
         ]
       },
@@ -823,34 +823,34 @@ export const PRACTICE_AREAS: PracticeArea[] = [
 
 export const WHY_CHOOSE_US_DATA = [
   {
-    title: 'Professional Expertise',
-    description: 'Experienced legal advocates and regulatory consultants handling versatile niches under one banner.',
-    icon: 'Gavel'
-  },
-  {
-    title: 'Client-Centric Approach',
-    description: 'We prioritize simplifying cumbersome legal processes, allowing you to focus on your recovery and stability.',
-    icon: 'UserCheck'
-  },
-  {
-    title: 'Online Accessibility',
-    description: 'Digital-first consulting channels. Connect from anywhere, send digital briefs, and stay up-to-date online.',
-    icon: 'Video'
-  },
-  {
-    title: 'Fast Response',
-    description: 'Expedited replies and priority appointment bookings for critical times like bails and cyber incidents.',
-    icon: 'Flame'
-  },
-  {
-    title: 'Transparent Guidance',
-    description: 'Honest prognosis of legal possibilities, clear pricing structure, and objective feedback about choices.',
+    title: 'You will know where you stand',
+    description: 'We tell you the strong points, the weak points and the risks, even when it is not what you hoped to hear.',
     icon: 'Eye'
   },
   {
-    title: 'Multi-Domain Legal Support',
-    description: 'Whether it is a startup trademark, a civil land dispute, or a family issue, we cover them collaboratively.',
-    icon: 'Layers'
+    title: 'You will know the cost first',
+    description: 'We tell you our fees and the likely court or government charges before any work begins.',
+    icon: 'Wallet'
+  },
+  {
+    title: 'Your matter stays private',
+    description: 'What you tell us and the papers you share are kept confidential.',
+    icon: 'Lock'
+  },
+  {
+    title: 'You will not be left guessing',
+    description: 'We tell you about dates, filings and what happens next.',
+    icon: 'MessagesSquare'
+  },
+  {
+    title: 'You will understand every step',
+    description: 'No heavy legal words. We explain in simple Hindi or English until it is clear.',
+    icon: 'UserCheck'
+  },
+  {
+    title: 'You can reach us from anywhere',
+    description: 'Meet us at Tis Hazari Courts, or talk by phone or video and share papers online.',
+    icon: 'Video'
   }
 ];
 
@@ -980,7 +980,7 @@ If the bank delays or refuses to unfreeze your account without a valid, legally 
   {
     id: 'wrongful-termination',
     title: 'Wrongful Termination in Indian Companies?',
-    excerpt: 'Fired unfairly or without proper process? Learn your rights under the Industrial Disputes Act and Shops & Establishments Act.',
+    excerpt: 'Fired unfairly or without proper process? Learn your rights under the new labour codes and your state’s Shops and Establishments Act.',
     category: 'Employee',
     date: 'Jan 22, 2026',
     readTime: '4 min read',
@@ -1009,16 +1009,18 @@ An employee's termination may be classified as wrongful in the following cases:
 
 Different laws protect employees depending on their job role:
 
-#### 🔹 Industrial Disputes Act, 1947
-Applies mainly to **workers, factory laborers, clerical, and technical staff** (defined as "workmen").
+#### 🔹 Industrial Relations Code, 2020
+This Code replaced the Industrial Disputes Act, 1947 from 21 November 2025. Cases already filed under the old Act continue.
+
+Applies mainly to **workers, factory laborers, clerical, and technical staff** (defined as "workers").
 *   Termination is illegal if the employer fails to provide mandatory notice or retrenchment compensation.
-*   Workmen are entitled to seek **reinstatement with full back wages**, or significant compensation, by filing before the Labour Court.
+*   Workers can seek **reinstatement with full back wages**, or significant compensation, before the Labour Court or Industrial Tribunal.
 
 #### 🔹 Shops and Establishments Act (State-Specific)
 Covers the majority of **private office employees, IT professionals, and retail workers**.
-*   The Act dictates that employers must give 30 days of notice (or pay in lieu of notice) and must record valid, logical reasons for terminating service.
+*   Rules differ by state. Many states require about one month of notice (or pay instead) and a reasonable cause for ending service.
 
-#### 🔹 Maternity Benefit Act, 1961
+#### 🔹 Maternity protection (Code on Social Security, 2020)
 Filing a discharge notice or firing a female employee during her pregnancy or statutory maternity leave is **strictly illegal** and carries criminal penalties for employers.
 
 #### 🔹 Indian Contract Act, 1872
@@ -1028,9 +1030,9 @@ If the employer breaks the agreed-upon job contract or terms, the employee can s
 
 ### Legal Remedies: What Can an Employee Do?
 *   **Send a Legal Notice**: Send a formal legal warning through an advocate demanding reinstatement, salary dues, or retrenchment compensation.
-*   **Approach the Labour Commissioner**: File a conciliation petition under the Industrial Disputes Act.
-*   **File a Suit in Labour Court**: Seek relief like reinstatement, damages, or payout of outstanding dues.
-*   **Approach Civil Courts**: For employees in managerial or supervisory roles (who are not classified as "workmen" under the I.D. Act), filing a civil suit for damages is the primary legal remedy.`
+*   **Approach the Labour Commissioner**: Ask for conciliation under the Industrial Relations Code.
+*   **Approach the Labour Court or Tribunal**: Seek relief like reinstatement, damages, or payout of outstanding dues.
+*   **Approach Civil Courts**: For employees in managerial or supervisory roles (who are not "workers" under the Code), filing a civil suit for damages is the primary legal remedy.`
   },
   {
     id: 'divorce-filing',
@@ -1049,7 +1051,7 @@ Filing for divorce in India depends mainly on **how you want to divorce** (mutua
 Indian family law is heavily categorized by religion:
 *   **Hindus, Sikhs, Jains, Buddhists**: Governed by the *Hindu Marriage Act, 1955*.
 *   **Muslims**: Governed by *Muslim Personal Law / Dissolution of Muslim Marriages Act, 1939*.
-*   **Christians**: Governed by the *Indian Divorce Act, 1869*.
+*   **Christians**: Governed by the *Divorce Act, 1869*.
 *   **Inter-Religion / Court Marriages**: Governed by the *Special Marriage Act, 1954*.
 
 ---
@@ -1129,7 +1131,7 @@ Employers are legally bound to focus on both the *prevention* and *redressal* of
 2.  **Constitute an Internal Complaints Committee (ICC)**: Mandatory for offices with 10+ employees.
 3.  **Display Penal Consequences**: Post clearly visible signs at prominent office locations stating details about PoSH offenses, penalties, and ICC contact names.
 4.  **Conduct Awareness Workshops**: Periodically train employees on what constitutes harassment and the legal remedies available.
-5.  **Support Legal Actions**: Assist the victim if she chooses to file a criminal complaint (FIR) under the Indian Penal Code (IPC) alongside internal proceedings.
+5.  **Support Legal Actions**: Assist the victim if she chooses to file a criminal complaint (FIR) under the Bharatiya Nyaya Sanhita (BNS) alongside internal proceedings.
 6.  **Submit Annual Reports**: Ensure the ICC files annual summary statements outlining cases received, resolved, and awareness programs held to the District Officer.
 
 ---
@@ -1176,7 +1178,7 @@ HAMA governs adoptions among **Hindus, Buddhists, Jains, and Sikhs**. It changed
 ---
 
 ### 2. The Guardians and Wards Act, 1890 (GWA)
-Muslims, Christians, Parsis, and Jews do not have specific religious personal laws for adoption. Therefore, they must approach the court under the **Guardians and Wards Act, 1890**.
+Muslims, Christians, Parsis, and Jews do not have specific religious personal laws for adoption. They can seek guardianship under the **Guardians and Wards Act, 1890**. They can also adopt under the **Juvenile Justice Act, 2015** through CARA, which is open to people of any religion.
 *   **Guardian-Ward Relationship**: GWA does *not* confer the status of a biological child or legal heir to the adopted child. It only establishes a legal "Guardian-Ward" relationship.
 *   **Duration**: The guardianship status automatically expires when the child turns 21.
 *   **Property Rights**: The ward does not have any automatic right of inheritance. Guardians can bequeath property to the ward only via a Will, which can be legally challenged by blood relatives.
@@ -1190,7 +1192,7 @@ Adoptions by foreign nationals or Non-Resident Indians (NRIs) are regulated by t
 1.  **Register Online**: Prospective adoptive parents register on the CARA portal.
 2.  **Home Study Report**: Completed by certified agencies to verify the financial, social, and psychological fitness of parents.
 3.  **Child Matching**: CARA refers child profiles based on parental preferences.
-4.  **Court Order**: Dedicated district courts pass final, binding adoption decrees within a statutory target of 2 months.
+4.  **Adoption Order**: The District Magistrate passes the adoption order. Earlier this was done by a court.
 5.  **Post-Adoption Follow-up**: Mandatory progress monitoring by authorities for 2 years after adoption.`
   },
   {
@@ -1244,24 +1246,34 @@ For an adoption to be legally valid under HAMA, the following conditions must be
 
 export const FAQS_DATA: FAQItem[] = [
   {
+    id: 'faq-result',
+    question: 'Can you promise that I will win?',
+    answer: 'No, and please be careful of anyone who does. The result depends on the facts, the evidence and the court. What we can promise is honest advice, proper preparation and clear updates.'
+  },
+  {
+    id: 'faq-fees',
+    question: 'How much will it cost?',
+    answer: 'It depends on the matter and how much work it needs. We tell you our fees and the likely court or government charges before any work begins, so you can decide without pressure.'
+  },
+  {
     id: 'faq-1',
-    question: 'How do I schedule a virtual consultation with Lex Claws?',
-    answer: 'Simply click the WhatsApp or Direct Call buttons on our website. You can connect instantly to our senior advocates or schedule a video consultation at your preferred timing.'
+    question: 'How do I book a consultation?',
+    answer: 'Call or WhatsApp us, or fill in the contact form. Tell us your problem in a few lines and we will arrange a time to talk by phone, by video or at our office.'
   },
   {
     id: 'faq-2',
-    question: 'What is the required timeline for issuing a cheque bounce legal notice?',
-    answer: 'A statutory legal notice under Section 138 of the Negotiable Instruments Act must be served to the drawer within exactly 30 days of receiving the cheque bounce memo from your bank.'
+    question: 'My cheque bounced. How much time do I have?',
+    answer: 'Send a written demand notice within 30 days of getting the return memo from your bank. The person then has 15 days from receiving it to pay. If they do not, a complaint under Section 138 of the Negotiable Instruments Act can be filed within one month after that.'
   },
   {
     id: 'faq-3',
-    question: 'Are online legal consultations legally binding and confidential?',
-    answer: 'Absolutely. All communications, draft file sharing, and virtual consultations are protected under lawyer-client privilege and absolute confidentiality standards, keeping your personal details completely secure.'
+    question: 'Will my information stay private?',
+    answer: 'Yes. Advocates have a duty to keep client communications confidential, and the Bharatiya Sakshya Adhiniyam, 2023 protects them. Never share passwords, PINs or OTPs with anyone, including us.'
   },
   {
     id: 'faq-4',
-    question: 'Can you help protect our trademark from imitators across India?',
-    answer: 'Yes, Lex Claws facilitates comprehensive trademark search, registry filings, drafting responses to statutory registry objections, and initiating ceasefire/cease-and-desist warnings if an infringer reproduces your trademark assets.'
+    question: 'I lost money in an online fraud. What should I do first?',
+    answer: 'Call the national cybercrime helpline 1930 right away, tell your bank, and file a report on cybercrime.gov.in. Save screenshots, transaction IDs and phone numbers. After that, an advocate can help you follow up.'
   }
 ];
 

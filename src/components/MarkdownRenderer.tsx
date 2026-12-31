@@ -17,7 +17,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         renderedElements.push(
           <ul key={`list-${key}`} className="space-y-2.5 my-4 pl-1">
             {currentList.items.map((item, idx) => (
-              <li key={idx} className="flex gap-2.5 items-start text-sm text-slate-650 font-sans font-light">
+              <li key={idx} className="flex gap-2.5 items-start text-sm text-slate-650 font-sans">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#826639] mt-2 shrink-0" />
                 <span>{renderInlineStyles(item)}</span>
               </li>
@@ -28,7 +28,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         renderedElements.push(
           <ol key={`list-${key}`} className="space-y-2.5 my-4 pl-1">
             {currentList.items.map((item, idx) => (
-              <li key={idx} className="flex gap-3.5 items-start text-sm text-slate-650 font-sans font-light">
+              <li key={idx} className="flex gap-3.5 items-start text-sm text-slate-650 font-sans">
                 <span className="font-mono text-xs font-bold text-[#826639] shrink-0 mt-0.5">{idx + 1}.</span>
                 <span>{renderInlineStyles(item)}</span>
               </li>
@@ -128,7 +128,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // 6. Plain paragraph rule
     flushList(key);
     renderedElements.push(
-      <p key={key} className="text-sm text-slate-600 leading-relaxed font-sans font-light my-3">
+      <p key={key} className="text-sm text-slate-600 leading-relaxed font-sans my-3">
         {renderInlineStyles(trimmed)}
       </p>
     );

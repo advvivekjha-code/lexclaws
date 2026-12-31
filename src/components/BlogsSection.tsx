@@ -28,7 +28,7 @@ export default function BlogsSection() {
         
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#826639] font-sans font-semibold">
+          <span className="text-sm text-[#826639] font-sans font-semibold">
             Corporate Awareness
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-slate-900 font-bold tracking-tight">
@@ -48,7 +48,7 @@ export default function BlogsSection() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`cursor-pointer px-3.5 py-1.5 rounded-full text-[11px] font-sans font-semibold uppercase tracking-wider transition-colors ${
+                className={`cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold transition-colors ${
                   selectedCategory === cat
                     ? 'bg-[#F5F1E6] text-[#826639] border border-[#b5945b]/30'
                     : 'bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-transparent'
@@ -68,7 +68,7 @@ export default function BlogsSection() {
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full text-xs font-sans pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:border-[#b5945b] focus:ring-1 focus:ring-[#b5945b]/20 bg-slate-50"
             />
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-[13px]" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-[13px]" />
           </div>
         </div>
 
@@ -86,7 +86,7 @@ export default function BlogsSection() {
               >
                 <div className="space-y-4">
                   {/* Category, Date & Read Time */}
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono tracking-wider uppercase text-slate-400">
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
                     <span className="font-semibold text-[#826639] bg-[#F5F1E6] px-2 py-0.5 rounded">
                       {post.category}
                     </span>
@@ -105,7 +105,7 @@ export default function BlogsSection() {
                   <h3 className="font-serif font-bold text-lg text-slate-900 hover:text-[#826639] transition-colors leading-snug">
                     {post.title}
                   </h3>
-                  <p className="text-sm text-slate-600 font-sans font-normal leading-relaxed sm:leading-loose tracking-wide">
+                  <p className="text-sm text-slate-600 font-sans font-normal leading-relaxed sm:leading-relaxed tracking-wide">
                     {post.excerpt}
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export default function BlogsSection() {
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-sans font-bold text-[#826639]">
                   <button
                     onClick={() => setReadingPost(post)}
-                    className="cursor-pointer uppercase tracking-wider flex items-center gap-1.5 hover:underline"
+                    className="cursor-pointer flex items-center gap-1.5 hover:underline"
                   >
                     <span>Read Article Blueprint</span>
                     <BookOpen className="w-4 h-4" />
@@ -130,7 +130,7 @@ export default function BlogsSection() {
                 setSelectedCategory('All');
                 setSearchQuery('');
               }}
-              className="mt-3 text-xs text-[#826639] hover:underline font-semibold uppercase"
+              className="mt-3 text-xs text-[#826639] hover:underline font-semibold "
             >
               Clear filters
             </button>
@@ -164,7 +164,7 @@ export default function BlogsSection() {
                 <div className="flex items-center justify-between gap-4 border-b border-slate-200/60 pb-4">
                   <button
                     onClick={() => setReadingPost(null)}
-                    className="cursor-pointer text-xs font-sans font-semibold uppercase tracking-wider flex items-center gap-1 hover:text-[#826639] text-slate-500"
+                    className="cursor-pointer text-xs font-sans font-semibold flex items-center gap-1 hover:text-[#826639] text-slate-500"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back to updates</span>
@@ -180,7 +180,7 @@ export default function BlogsSection() {
 
                 {/* Article Header block */}
                 <div className="space-y-3.5">
-                  <div className="flex items-center gap-2 text-[10px] font-mono tracking-wider uppercase text-slate-400">
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
                     <span className="font-semibold text-[#826639] bg-[#F5F1E6] px-2.5 py-0.5 rounded">
                       {readingPost.category}
                     </span>
@@ -196,8 +196,8 @@ export default function BlogsSection() {
                 </div>
 
                 {/* Article Body */}
-                <div className="prose max-w-none text-sm text-slate-700 leading-relaxed sm:leading-loose font-sans space-y-4 pt-2 font-normal tracking-wide">
-                  <p className="font-medium text-slate-800 leading-relaxed uppercase tracking-wide text-[11px] font-mono text-[#826639]">
+                <div className="prose max-w-none text-sm text-slate-700 leading-relaxed sm:leading-relaxed font-sans space-y-4 pt-2 font-normal tracking-wide">
+                  <p className="font-medium text-slate-800 leading-relaxed text-xs text-[#826639]">
                     PREPARED BY LEX CLAWS LEGAL POLICY OFFICE • NEW DELHI
                   </p>
                   <p className="whitespace-pre-wrap">{readingPost.content}</p>
@@ -220,14 +220,14 @@ export default function BlogsSection() {
                         const shareUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
                         window.open(shareUrl, '_blank');
                       }}
-                      className="cursor-pointer bg-slate-100 hover:bg-[#F5F1E6] text-slate-800 py-2.5 px-4 rounded font-semibold tracking-wider uppercase text-[10px] flex items-center gap-1.5 transition-colors"
+                      className="cursor-pointer bg-slate-100 hover:bg-[#F5F1E6] text-slate-800 py-2.5 px-4 rounded font-semibold text-xs flex items-center gap-1.5 transition-colors"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       <span>Share on WhatsApp</span>
                     </button>
                     <button
                       onClick={() => setReadingPost(null)}
-                      className="cursor-pointer bg-slate-950 hover:bg-[#826639] text-white py-2.5 px-4 rounded font-semibold tracking-wider uppercase text-[10px] transition-colors"
+                      className="cursor-pointer bg-slate-950 hover:bg-[#826639] text-white py-2.5 px-4 rounded font-semibold text-xs transition-colors"
                     >
                       Close Article
                     </button>

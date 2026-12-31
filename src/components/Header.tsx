@@ -77,14 +77,14 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
     >
       {/* Upper Announcement Information bar */}
       <div 
-        className={`bg-slate-900 text-white text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-center border-b border-white/5 flex items-center justify-center gap-2 transition-all duration-350 ease-in-out overflow-hidden relative z-50 ${
+        className={`bg-slate-900 text-white text-[11px] sm:text-xs text-center border-b border-white/5 flex items-center justify-center gap-2 transition-all duration-350 ease-in-out overflow-hidden relative z-50 ${
           isScrolled 
             ? 'max-h-0 py-0 opacity-0 border-b-0' 
             : 'max-h-12 py-2 px-3 sm:py-2.5 sm:px-4 opacity-100'
         }`}
       >
         <Scale className="w-3.5 h-3.5 text-[#b5945b] flex-shrink-0" />
-        <span className="truncate">Lex Claws Legal Portal • 24/7 Virtual Consultation Active & Responsive</span>
+        <span className="truncate">Tis Hazari Courts, Delhi. {BRAND_INFO.hours}</span>
       </div>
 
       {/* Main Sticky Navbar portion */}
@@ -112,7 +112,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 <span className="font-serif font-bold text-lg sm:text-xl tracking-wider text-slate-900 block leading-tight">
                   LEX CLAWS
                 </span>
-                <span className="text-[9px] uppercase tracking-[0.18em] text-[#826639] font-sans font-medium block">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-[#826639] font-sans font-medium block">
                   {BRAND_INFO.tagline}
                 </span>
               </div>
@@ -126,7 +126,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                   href={item.hash}
                   aria-current={isItemActive(item.id) ? 'page' : undefined}
                   onClick={() => handleNavClick(item.hash)}
-                  className={`text-xs xl:text-sm font-semibold tracking-wider uppercase transition-colors relative py-1 cursor-pointer ${
+                  className={`text-sm xl:text-base font-semibold transition-colors relative py-1 cursor-pointer ${
                     isItemActive(item.id)
                       ? 'text-[#826639]'
                       : 'text-slate-600 hover:text-slate-900'
@@ -147,14 +147,14 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 className="hidden xl:flex items-center gap-1.5 text-xs text-slate-700 hover:text-[#826639] font-medium transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-[#826639]" />
-                <span>Call Team</span>
+                <span>{BRAND_INFO.phone}</span>
               </a>
               <a
                 href="#/contact"
                 onClick={() => handleNavClick('#/contact')}
-                className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-[10px] xl:text-xs font-bold uppercase tracking-wider py-2 px-3 xl:py-2.5 xl:px-5 rounded transition-all duration-300 shadow-sm hover:shadow-[#b5945b]/10 hover:shadow-md text-white"
+                className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-sm font-semibold py-2.5 px-4 xl:px-5 rounded-lg transition-all duration-300 shadow-sm hover:shadow-[#b5945b]/10 hover:shadow-md text-white"
               >
-                Book Consultancy
+                Book a consultation
               </a>
             </div>
 
@@ -198,7 +198,7 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
               >
                 <span>{item.label}</span>
                 <span className="text-[11px] font-mono opacity-40">
-                  {isItemActive(item.id) ? 'active' : ''}
+                  
                 </span>
               </a>
             ))}
@@ -214,14 +214,14 @@ export default function Header({ currentRoute: propRoute }: HeaderProps) {
                 className="flex items-center justify-center gap-2 border border-slate-350 hover:border-[#b5945b] text-slate-800 text-xs font-semibold py-3 px-4 rounded text-center transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-[#826639]" />
-                Call Advocate
+                Call us
               </a>
               <a
                 href="#/contact"
                 onClick={() => handleNavClick('#/contact')}
                 className="bg-slate-900 hover:bg-[#826639] text-white text-xs font-semibold py-3 px-4 rounded text-center transition-colors"
               >
-                Consult Online
+                Book a consultation
               </a>
             </div>
           </div>

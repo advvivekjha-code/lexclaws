@@ -36,7 +36,7 @@ export default function ServicesWhatsAppPanel() {
                 <span className="block text-sm font-semibold text-slate-800 group-hover:text-[#826639] transition-colors">{service.name}</span>
                 <span className="block text-xs text-slate-500">{service.detail}</span>
               </span>
-              <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-full bg-emerald-50 text-emerald-700 group-hover:bg-[#00805A] group-hover:text-white flex items-center justify-center transition-colors">
+              <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-full bg-emerald-50 text-emerald-700 group-hover:bg-[#2F6B55] group-hover:text-white flex items-center justify-center transition-colors">
                 <MessageCircle className="w-4 h-4" />
               </span>
             </a>

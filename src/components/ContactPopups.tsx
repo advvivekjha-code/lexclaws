@@ -57,8 +57,7 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
     }
   };
 
-  const formattedContext = contextName.toUpperCase();
-  const prePopulatedQuery = customMessage || `Hello Lex Claws Advocates, I am seeking legal representation regarding: 'Services Inquiry for: ${contextName}'. Please connect me to a senior advocate.`;
+  const prePopulatedQuery = customMessage || `Hello Lex Claws, I need guidance on: ${contextName}.`;
 
   const handleProceedWhatsApp = () => {
     const encodedText = encodeURIComponent(prePopulatedQuery);
@@ -85,7 +84,7 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+            className="absolute top-5 right-5 p-1.5 text-slate-500 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -98,18 +97,18 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
             </div>
 
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900 tracking-tight leading-snug">
-              WhatsApp Senior Counsel Desk
+              Chat with us on WhatsApp
             </h3>
             
-            <p className="mt-1.5 text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-[#826639] uppercase">
-              CONTEXT: SERVICES INQUIRY FOR: {formattedContext}
+            <p className="mt-1.5 text-[11px] sm:text-xs font-semibold text-[#826639]">
+              About: {contextName}
             </p>
           </div>
 
           {/* Intake query container */}
           <div className="mt-7">
-            <p className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase mb-2">
-              PRE-POPULATED INTAKE QUERY
+            <p className="text-[11px] font-semibold text-slate-500 mb-2">
+              Your message
             </p>
             <div className="bg-[#FAF8F5] border border-slate-200/60 rounded-2xl p-4.5 text-sm text-slate-700 font-serif italic leading-relaxed">
               "{prePopulatedQuery}"
@@ -120,15 +119,15 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <button
               onClick={onClose}
-              className="cursor-pointer border border-slate-300 hover:border-slate-400 text-slate-700 text-xs font-bold uppercase tracking-wider py-3.5 px-5 rounded-xl text-center transition-colors font-sans"
+              className="cursor-pointer border border-slate-300 hover:border-slate-400 text-slate-700 text-sm font-semibold py-3.5 px-5 rounded-xl text-center transition-colors font-sans"
             >
-              Cancel Action
+              Cancel
             </button>
             <button
               onClick={handleProceedWhatsApp}
-              className="cursor-pointer bg-[#00A86B] hover:bg-[#00965E] text-white text-xs font-bold uppercase tracking-wider py-3.5 px-5 rounded-xl text-center transition-all shadow-md hover:shadow-emerald-500/10 hover:shadow-lg font-sans"
+              className="cursor-pointer bg-[#2F6B55] hover:bg-[#265745] text-white text-sm font-semibold py-3.5 px-5 rounded-xl text-center transition-all shadow-md hover:shadow-emerald-500/10 hover:shadow-lg font-sans"
             >
-              PROCEED TO WHATSAPP
+              Open WhatsApp
             </button>
           </div>
         </div>
@@ -140,7 +139,7 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
+            className="absolute top-5 right-5 p-1.5 text-slate-500 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -153,19 +152,19 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
             </div>
 
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900 tracking-tight">
-              Direct Legal Hotline
+              Call Lex Claws
             </h3>
             
-            <p className="mt-1 text-[10px] sm:text-xs font-mono tracking-wider text-slate-400 uppercase">
-              LEX CLAWS LEGAL DISPATCH DESK
+            <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
+              Speak to our team
             </p>
           </div>
 
           {/* Center Call Details */}
           <div className="mt-6 text-center space-y-4">
             <div className="bg-[#FAF8F5] py-4 px-5 rounded-2xl border border-slate-150">
-              <p className="text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase mb-1">
-                SENIOR DISPATCH DESK
+              <p className="text-[11px] font-semibold text-slate-500 mb-1">
+                Phone number
               </p>
               <a 
                 href={`tel:${BRAND_INFO.phone}`}
@@ -180,8 +179,8 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
               <span>Working Hours: <strong className="text-slate-800">{BRAND_INFO.hours}</strong></span>
             </div>
             
-            <p className="text-[11px] leading-relaxed text-slate-400 font-light px-4">
-              Clicking the button or number above will open your device dialer directly to connect with our administrative coordinator.
+            <p className="text-[11px] leading-relaxed text-slate-500 px-4">
+              Tapping the number opens the dialler on your phone.
             </p>
           </div>
 
@@ -189,16 +188,16 @@ export default function ContactPopups({ isOpen, type, contextName, customMessage
           <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               onClick={onClose}
-              className="cursor-pointer border border-slate-300 hover:border-slate-400 text-slate-700 text-xs font-bold uppercase tracking-wider py-3.5 px-5 rounded-xl text-center transition-colors font-sans"
+              className="cursor-pointer border border-slate-300 hover:border-slate-400 text-slate-700 text-sm font-semibold py-3.5 px-5 rounded-xl text-center transition-colors font-sans"
             >
-              Cancel Action
+              Cancel
             </button>
             <a
               href={`tel:${BRAND_INFO.phone}`}
               onClick={onClose}
-              className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3.5 px-5 rounded-xl text-center transition-all shadow-md font-sans block"
+              className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-sm font-semibold py-3.5 px-5 rounded-xl text-center transition-all shadow-md font-sans block"
             >
-              PLACE VOICE CALL
+              Call now
             </a>
           </div>
         </div>

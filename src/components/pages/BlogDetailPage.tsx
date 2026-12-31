@@ -50,7 +50,7 @@ export default function BlogDetailPage() {
   if (loading) {
     return (
       <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex items-center justify-center text-center px-4">
-        <p className="text-sm text-slate-500 font-sans font-light">Loading article…</p>
+        <p className="text-sm text-slate-500 font-sans">Loading article…</p>
       </div>
     );
   }
@@ -60,8 +60,8 @@ export default function BlogDetailPage() {
       <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <HelpCircle className="w-14 h-14 text-[#826639] mb-4" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Article Unavailable</h2>
-        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">{error}</p>
-        <button onClick={() => { window.location.hash = '#/updates'; }} className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-lg transition-colors">
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">{error}</p>
+        <button onClick={() => { window.location.hash = '#/updates'; }} className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold py-3 px-5 rounded-lg transition-colors">
           View All Updates
         </button>
       </div>
@@ -73,12 +73,12 @@ export default function BlogDetailPage() {
       <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <HelpCircle className="w-14 h-14 text-[#826639] mb-4 animate-pulse" />
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Legal Article Not Found</h2>
-        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
-          The requested article has been relocated or is currently undergoing regulatory review.
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">
+          This article does not exist or has moved.
         </p>
         <button
           onClick={() => { window.location.hash = '#/updates'; }}
-          className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-lg transition-colors"
+          className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold py-3 px-5 rounded-lg transition-colors"
         >
           View All Updates
         </button>
@@ -102,7 +102,7 @@ export default function BlogDetailPage() {
         <div>
           <button
             onClick={() => { window.location.hash = '#/updates'; }}
-            className="cursor-pointer group flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#826639] font-semibold transition-colors uppercase tracking-wider"
+            className="cursor-pointer group flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#826639] font-semibold transition-colors "
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to All Updates</span>
@@ -114,7 +114,7 @@ export default function BlogDetailPage() {
         <article className="min-w-0 lg:col-span-8 bg-white border border-slate-150 rounded-3xl p-6 sm:p-9 md:p-12 shadow-sm space-y-6">
           {/* Header Row */}
           <div className="space-y-4">
-            <span className="text-[10px] font-mono font-bold tracking-wider text-[#826639] bg-[#FAF8F5] border border-[#b5945b]/20 px-3 py-1 rounded-full uppercase">
+            <span className="text-xs font-bold text-[#826639] bg-[#FAF8F5] border border-[#b5945b]/20 px-3 py-1 rounded-full ">
               {post.category}
             </span>
 
@@ -123,13 +123,13 @@ export default function BlogDetailPage() {
             </h1>
 
             {/* Author/Date Row */}
-            <div className="flex flex-wrap items-center gap-4.5 pt-1.5 border-b border-slate-100 pb-5 text-xs text-slate-400 font-light">
+            <div className="flex flex-wrap items-center gap-4.5 pt-1.5 border-b border-slate-100 pb-5 text-xs text-slate-500">
               <span className="flex items-center gap-1.5 font-semibold text-slate-500">
                 <BookOpen className="w-4 h-4 text-[#826639]" />
-                <span>Lex Claws Senior Advocate Panel</span>
+                <span>Lex Claws</span>
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase font-bold">
+              <span className="flex items-center gap-1.5 text-xs font-bold">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{post.date}</span>
               </span>
@@ -164,10 +164,10 @@ export default function BlogDetailPage() {
         <div className="lg:col-span-8 bg-[#FAF8F5] border border-[#b5945b]/25 rounded-3xl p-6 sm:p-8 space-y-5">
           <div className="space-y-1.5">
             <h4 className="font-serif font-bold text-lg sm:text-xl text-slate-900">
-              Facing issues regarding: <span className="text-[#826639]">{post.category}</span>?
+              Need help with <span className="text-[#826639]">{post.category}</span>?
             </h4>
-            <p className="text-sm text-slate-500 font-sans font-light leading-relaxed">
-              Our legal panel can draft custom cease-and-desist warning letters, coordinate with nodal officers, file appeals in trial courts, or arrange mutual dispute mediation sessions immediately.
+            <p className="text-sm text-slate-500 font-sans leading-relaxed">
+              Share the facts and papers with us, and an advocate can explain the steps that apply to you.
             </p>
           </div>
 
@@ -177,15 +177,15 @@ export default function BlogDetailPage() {
               className="cursor-pointer bg-white hover:bg-slate-50 border border-slate-200/80 rounded-xl py-3 px-4 flex items-center justify-center gap-1.5 text-xs font-sans font-bold text-slate-700 hover:text-slate-950 transition-colors shadow-sm"
             >
               <Phone className="w-4 h-4 text-[#826639]" />
-              <span>Call Senior Counsel Desk</span>
+              <span>Call us</span>
             </button>
 
             <button
               onClick={() => openPopup('whatsapp')}
-              className="cursor-pointer bg-[#00A86B] hover:bg-[#00965E] rounded-xl py-3 px-4 flex items-center justify-center gap-1.5 text-xs font-sans font-bold text-white transition-all shadow-md shadow-emerald-500/10"
+              className="cursor-pointer bg-[#2F6B55] hover:bg-[#265745] rounded-xl py-3 px-4 flex items-center justify-center gap-1.5 text-xs font-sans font-bold text-white transition-all shadow-md shadow-emerald-500/10"
             >
-              <MessageCircle className="w-4 h-4 fill-white text-[#00A86B]" style={{ stroke: '#00A86B' }} />
-              <span>WhatsApp Counsel Instantly</span>
+              <MessageCircle className="w-4 h-4 " />
+              <span>Ask on WhatsApp</span>
             </button>
           </div>
         </div>

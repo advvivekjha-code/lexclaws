@@ -20,11 +20,11 @@ export default function Footer({ onScrollToSection }: FooterProps) {
     <footer className="bg-slate-950 text-slate-400 font-sans border-t-2 border-[#b5945b]/30">
       
       {/* Upper footer links and brand */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-10">
           
           {/* Brand Col */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="col-span-2 md:col-span-4 space-y-4">
             <div
               className="flex items-center gap-2.5 cursor-pointer group"
               onClick={() => handleLinkClick('#/')}
@@ -36,14 +36,14 @@ export default function Footer({ onScrollToSection }: FooterProps) {
                 <span className="font-serif font-bold text-lg tracking-wider text-white block leading-tight">
                   LEX CLAWS
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.18em] text-[#b5945b] font-medium block">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-[#b5945b] font-medium block">
                   {BRAND_INFO.tagline}
                 </span>
               </div>
             </div>
 
-            <p className="text-sm text-slate-400 font-light leading-relaxed">
-              Bridging the gap between people and the legal system with professional excellence, transparent timelines, and strict privacy. Registered and based in New Delhi, India.
+            <p className="text-sm text-slate-400 leading-relaxed">
+              Advocates and legal consultants at Tis Hazari Courts, Delhi. Clear guidance for people and businesses.
             </p>
 
             {/* Social Links */}
@@ -78,13 +78,14 @@ export default function Footer({ onScrollToSection }: FooterProps) {
 
           {/* Quick Nav Col */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-serif font-bold text-sm text-white tracking-widest uppercase">Quick Links</h4>
-            <ul className="space-y-2.5 text-xs">
+            <h4 className="font-serif font-bold text-sm text-white ">Quick Links</h4>
+            <ul className="space-y-2.5 text-sm">
               {[
                 { label: 'Home', hash: '#/' },
                 { label: 'About Us', hash: '#/about' },
                 { label: 'Legal Services', hash: '#/services' },
                 { label: 'Updates & Articles', hash: '#/updates' },
+                { label: 'IPC to BNS Guide', hash: '#/bareacts/ipc1860' },
                 { label: 'Contact Us', hash: '#/contact' },
               ].map((item) => (
                 <li key={item.label}>
@@ -102,19 +103,19 @@ export default function Footer({ onScrollToSection }: FooterProps) {
 
           {/* Practice Areas col */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-serif font-bold text-sm text-white tracking-widest uppercase">Specialties</h4>
-            <ul className="space-y-2.5 text-xs font-light">
-              <li>Criminal Law Defense & Bail</li>
-              <li>Family Dispute Resolutions</li>
-              <li>Trademark & Intellectual Property</li>
-              <li>Cyber Compliances & Cybercell complaints</li>
-              <li>Contracts drafting & statutory notices</li>
-              <li>Civil Property partitions</li>
+            <h4 className="font-serif font-bold text-sm text-white ">Areas of practice</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li>Criminal cases and bail</li>
+              <li>Divorce and family disputes</li>
+              <li>Trademark and copyright</li>
+              <li>Cyber fraud and frozen accounts</li>
+              <li>Agreements and legal notices</li>
+              <li>Property and civil disputes</li>
             </ul>
           </div>
 
           {/* Back up col */}
-          <div className="md:col-span-2 flex flex-col justify-between items-start md:items-end">
+          <div className="hidden md:flex md:col-span-2 flex-col justify-between items-end">
             <button
               onClick={handleScrollTop}
               className="cursor-pointer p-3.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-[#b5945b] text-[#b5945b] hover:text-white flex items-center justify-center transition-all duration-300"
@@ -122,34 +123,29 @@ export default function Footer({ onScrollToSection }: FooterProps) {
             >
               <ArrowUp className="w-4.5 h-4.5" />
             </button>
-
-            <div className="text-[10px] text-slate-500 font-mono text-left md:text-right mt-6 md:mt-0">
-              <p>Platform Reg. India</p>
-              <p>Chamber ID DL-999</p>
-            </div>
           </div>
 
         </div>
 
         {/* Professional Bar Council Disclaimer (Crucial for legal websites!) */}
-        <div className="mt-12 pt-8 border-t border-slate-900 relative">
-          <div className="bg-slate-900/40 border border-slate-900 p-4.5 rounded-xl space-y-2 text-[11px] leading-relaxed text-slate-500 font-light">
+        <div className="mt-8 pt-8 border-t border-slate-900 relative">
+          <div className="bg-slate-900/40 border border-slate-900 p-4.5 rounded-xl space-y-2 text-sm leading-relaxed text-slate-400">
             <div className="flex items-center gap-1.5 text-slate-400 font-sans font-semibold">
               <ShieldAlert className="w-4 h-4 text-[#b5945b]" />
-              <span>BAR COUNCIL OF INDIA DISCLAIMER</span>
+              <span>Bar Council of India disclaimer</span>
             </div>
             <p>
-              As per the rules of the Bar Council of India, solicitors are strictly governed from seeking clients, advertising, or promoting professional services. This website is created solely for administrative convenience, legal updates, client self-directed inquiry assistance, and as a public information portal. The information, draft tools, or articles displayed herein are requested directly by the site visitor; they do not constitute formal solicitations, lawyer-client agreements, or legal advisory. Lex Claws takes zero liability for decisions made using general self-directed informational blogs.
+              The rules of the Bar Council of India do not permit advocates to advertise or solicit work. This website only gives general information about Lex Claws and about the law, at the visitor's own request. Nothing here is legal advice or an invitation to engage us, and using this website or contacting us through it does not create an advocate-client relationship. Please take advice on your own facts before acting.
             </p>
           </div>
         </div>
 
         {/* Bottom copyright list */}
-        <div className="mt-8 pt-6 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="mt-8 pt-6 lg:pr-20 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <span>
             © {new Date().getFullYear()} Lex Claws. All rights reserved.
           </span>
-          <div className="flex flex-wrap gap-4.5 text-[11px] text-slate-500 font-light">
+          <div className="flex flex-wrap gap-4.5 text-sm text-slate-400">
             <a href="#/privacy" onClick={() => handleLinkClick('#/privacy')} className="hover:underline cursor-pointer">Privacy Policy</a>
             <span>•</span>
             <a href="#/terms" onClick={() => handleLinkClick('#/terms')} className="hover:underline cursor-pointer">Terms & Conditions</a>

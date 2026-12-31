@@ -29,13 +29,13 @@ export default function PolicyPages() {
     return (
       <div className="pt-36 pb-24 sm:pt-40 sm:pb-28 bg-[#FCFAF6] min-h-screen flex flex-col items-center justify-center text-center px-4">
         <ShieldAlert className="w-14 h-14 text-amber-600 mb-4 animate-pulse" />
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Policy Document Not Found</h2>
-        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6 font-light">
-          The requested document could not be retrieved from our archives.
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Page not found</h2>
+        <p className="text-sm text-slate-500 font-sans max-w-sm mt-1 mb-6">
+          This page does not exist or has moved.
         </p>
         <button
           onClick={() => { window.location.hash = '#/'; }}
-          className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold uppercase tracking-wider py-3 px-5 rounded-lg transition-colors"
+          className="cursor-pointer bg-slate-900 hover:bg-[#826639] text-white text-xs font-bold py-3 px-5 rounded-lg transition-colors"
         >
           Return to Home
         </button>
@@ -48,21 +48,21 @@ export default function PolicyPages() {
       case 'privacy':
         return {
           title: 'Privacy & Protection Policy',
-          tagline: 'HOW WE SECURE AND SAFEGUARD CLIENT BRIEF DATA',
+          tagline: 'How we handle your data',
           icon: ShieldAlert,
           content: PRIVACY_POLICY
         };
       case 'terms':
         return {
           title: 'Terms & Conditions of Service',
-          tagline: 'REGULATORY CONTRACT FOR GENERAL WEB SERVICES',
+          tagline: 'Rules for using this website',
           icon: FileText,
           content: TERMS_OF_SERVICE
         };
       case 'refund':
         return {
           title: 'Cancellation & Refund Terms',
-          tagline: 'STATED REIMBURSEMENT LIMITATIONS & PORTAL RULES',
+          tagline: 'When and how refunds work',
           icon: Coins,
           content: REFUND_POLICY
         };
@@ -84,7 +84,7 @@ export default function PolicyPages() {
               <IconComponent className="w-6 h-6" />
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-mono tracking-widest font-bold text-[#826639]">
+              <span className="text-xs font-bold text-[#826639]">
                 {doc.tagline}
               </span>
               <h1 className="font-serif font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
@@ -100,12 +100,12 @@ export default function PolicyPages() {
         </div>
 
         {/* Regulatory Note Card */}
-        <div className="bg-[#FAF8F5] border border-slate-150 rounded-3xl p-6 sm:p-8 text-[11px] leading-relaxed text-slate-500 font-light flex items-start gap-4">
-          <HelpCircle className="w-5 h-5 text-[#826639] shrink-0 mt-0.5 animate-pulse" />
+        <div className="bg-[#FAF8F5] border border-slate-150 rounded-3xl p-6 sm:p-8 text-sm leading-relaxed text-slate-500 flex items-start gap-4">
+          <HelpCircle className="w-5 h-5 text-[#826639] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <span className="font-sans font-semibold text-slate-700 block uppercase tracking-wide">STATUTORY REVIEWS AND AMENDMENTS</span>
+            <span className="font-sans font-semibold text-slate-700 block ">Changes to this policy</span>
             <p>
-              Lex Claws reserves all administrative rights to update and audit policy segments under IT Act amendments or Bar Council of India resolutions. Continued use of our statutory web tools indicates consent and full alignment with current document rules. Contact us at <strong>{BRAND_INFO.email}</strong> for clarifying queries.
+              We may update this page when the law or our services change. Contact us at <strong>{BRAND_INFO.email}</strong> with any questions.
             </p>
           </div>
         </div>

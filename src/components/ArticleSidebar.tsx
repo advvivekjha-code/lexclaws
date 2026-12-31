@@ -22,7 +22,7 @@ export default function ArticleSidebar({ post }: { post: BlogPost }) {
     <aside aria-label="Related advice" className="space-y-6 lg:sticky lg:top-24">
       {advice && (
         <section className="bg-white border border-[#b5945b]/30 rounded-3xl p-6 shadow-sm">
-          <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#826639]">Quick advice</p>
+          <p className="text-xs font-bold text-[#826639]">Quick advice</p>
           <h2 className="font-serif font-bold text-xl text-slate-900 mt-1 mb-4">{advice.heading}</h2>
           <ul className="space-y-3">
             {advice.points.map((point) => (
